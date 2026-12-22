@@ -107,7 +107,7 @@
     .journey-strip {
       background: var(--bg-card);
       border-bottom: 1px solid var(--border);
-      padding: 1.4rem 1.5rem 1.6rem;
+      padding: 1.4rem 1.5rem 1.5rem;
     }
 
     .journey-inner {
@@ -209,11 +209,39 @@
       color: var(--ink-muted);
     }
 
+    /* Jure Sanguinis Callout Banner */
+    .lineage-banner {
+      max-width: 820px;
+      margin: 1.75rem auto 0.25rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--forest);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      font-size: 0.86rem;
+      color: var(--ink);
+      line-height: 1.6;
+      box-shadow: 0 4px 16px rgba(30, 58, 47, 0.05);
+    }
+
+    .lineage-banner strong {
+      color: var(--forest);
+    }
+
+    .lineage-chain {
+      display: inline-block;
+      margin-top: 0.35rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--terracotta);
+      letter-spacing: 0.04em;
+    }
+
     /* Main Tree Stage */
     main {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 2.25rem 1.25rem 5rem;
+      padding: 1.5rem 1.25rem 5rem;
     }
 
     .tree-hint {
@@ -221,6 +249,7 @@
       font-size: 0.88rem;
       color: var(--ink-muted);
       margin-bottom: 1.75rem;
+      margin-top: 1.25rem;
     }
 
     .generation {
@@ -323,10 +352,11 @@
       margin-top: 0.15rem;
     }
 
-    /* Self-drawing vertical connector between generations */
+    /* Unbroken Jure Sanguinis Connector */
     .connector {
+      position: relative;
       width: 100%;
-      height: 46px;
+      height: 58px;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -335,18 +365,36 @@
     .connector svg {
       width: 100%;
       max-width: 640px;
-      height: 46px;
+      height: 58px;
       overflow: visible;
     }
 
     .draw-line {
       fill: none;
-      stroke: var(--gold);
-      stroke-width: 2;
+      stroke: var(--forest);
+      stroke-width: 2.5;
       stroke-linecap: round;
       stroke-dasharray: 450;
       stroke-dashoffset: 450;
       animation: drawLine 0.7s ease forwards;
+    }
+
+    .connector-label {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--forest);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.16rem 0.6rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      z-index: 2;
     }
 
     @keyframes drawLine {
@@ -360,7 +408,7 @@
       border-top: 4px solid var(--forest);
       border-radius: var(--radius);
       padding: 1.05rem 1.2rem;
-      width: 245px;
+      width: 255px;
       cursor: pointer;
       box-shadow: var(--shadow);
       transition: transform 0.22s ease, box-shadow 0.22s ease, opacity 0.35s ease, border-color 0.22s ease;
@@ -443,15 +491,35 @@
       color: var(--ink-muted);
     }
 
+    .badge-group {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.3rem;
+      margin-top: 0.55rem;
+    }
+
     .citizen-badge {
       display: inline-flex;
       align-items: center;
       gap: 0.3rem;
-      margin-top: 0.55rem;
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 600;
       color: var(--forest);
       background: var(--bg-soft);
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .js-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: #8f3f23;
+      background: var(--terracotta-soft);
+      border: 1px solid rgba(184, 93, 59, 0.28);
       padding: 0.2rem 0.55rem;
       border-radius: 999px;
     }
@@ -742,7 +810,7 @@
     @media (min-width: 960px) {
       .siblings-branch {
         position: absolute;
-        left: calc(50% + 285px);
+        left: calc(50% + 295px);
         top: 50%;
         transform: translateY(-50%);
         width: 225px;
@@ -754,8 +822,8 @@
       .person-card { width: 100%; max-width: 340px; }
       .couple-ampersand { width: 100%; padding: 0.1rem 0; }
       .siblings-branch { max-width: 340px; width: 100%; }
-      .connector { height: 32px; }
-      .connector svg { height: 32px; }
+      .connector { height: 42px; }
+      .connector svg { height: 42px; }
       .stop-title { font-size: 0.72rem; }
       .stop-year { font-size: 0.65rem; }
     }
@@ -813,6 +881,12 @@
   </section>
 
   <main>
+    <div class="lineage-banner">
+      <strong>The Unbroken <em>Jure Sanguinis</em> Line:</strong> Because Tommaso never naturalized as a U.S. citizen, Italian citizenship passed quietly by blood from generation to generation. Under Italy&rsquo;s principle of <em>jure sanguinis</em>, it remained dormant and unrecognized in Vincenzo and Thomas James until Jake and his three children applied together at the Chicago Consulate in September 2026, grandfathered under the old rules.
+      <br />
+      <span class="lineage-chain">GGF (Tommaso) &rarr; GF (Vincenzo) &rarr; F (Thomas) &rarr; Jake &amp; Kids (Applied Sept 2026)</span>
+    </div>
+
     <p class="tree-hint">Click any family member to read their story and open historical records. Hover over Tommaso or Vincenzo to see how the family name evolved.</p>
     <div id="treeRoot"></div>
   </main>
@@ -850,14 +924,15 @@
     const PEOPLE = {
       tommaso: {
         id: 'tommaso',
-        gen: 'Generation 1 &bull; The Crossing to Chicago',
+        gen: 'GGF &bull; Generation 1 &bull; The Crossing to Chicago',
         name: 'Tommaso Parrilli',
         altName: 'Thomas Parrillo',
         parents: 'Father: Vincenzo Parrilli &bull; Mother: Lucia Turturiello',
         akas: 'Also recorded as: Tomaso Parrilli, Tomasi Parrilli, Tom Parillo, Thomas Parrillo',
         dates: 'Dec 27, 1891 &ndash; Jul 8, 1957',
         place: 'Ricigliano, Italy &rarr; Philadelphia &rarr; Chicago',
-        citizenBadge: '🇮🇹 Remained Italian Citizen',
+        citizenBadge: '🇮🇹 Italian Citizen (Never Naturalized)',
+        jsBadge: 'Unbroken Link Begins Here',
         story: 'Born in Ricigliano, Italy on December 27, 1891 to Vincenzo Parrilli and Lucia Turturiello, Tommaso sailed from Naples aboard the S.S. Taormina and arrived in Philadelphia on July 31, 1909 at age 17. Settling in Chicago, he married Maria Sabia in 1912, worked as a newsboy and later a custodian at the Terminal Building, and lived at 227 W. 24th Place, 2260 S. Wentworth Avenue, and 2810 S. Wentworth Avenue. Though he filed two Declarations of Intention, he never naturalized, keeping the family Italian lineage unbroken.',
         records: [
           {
@@ -972,14 +1047,15 @@
       },
       vincenzo_jr: {
         id: 'vincenzo_jr',
-        gen: 'Generation 2 &bull; First Generation in Chicago',
+        gen: 'GF &bull; Generation 2 &bull; First Generation in Chicago',
         name: 'Vincenzo Rosario Parrilli',
         altName: 'James R. Parrillo',
         akas: 'Also recorded as: James Parrillo, James Vincent Parrillo, James R. Parrillo',
         dates: 'Oct 3, 1915 &ndash; Mar 9, 1971',
         place: '227 W. 24th Pl. & 2948 S. Emerald, Chicago',
         citizenBadge: '🇺🇸 U.S. Citizen (1915)',
-        story: 'Born on Chicago’s South Side on October 3, 1915 and baptized on October 17, 1915 at Santa Maria Incoronata, Vincenzo Rosario Parrilli became the first U.S. citizen in our direct line by birth. Known in everyday life as James, he married Hazel Marie Phillips in 1941, worked in freight trucking and later for the Chicago Park District, and lived at 2948 S. Emerald Avenue.',
+        jsBadge: '🇮🇹 Dormant Citizenship Passed at Birth',
+        story: 'Because Tommaso never naturalized, Vincenzo was born to an Italian citizen on October 3, 1915 and baptized October 17, 1915 at Santa Maria Incoronata. That single fact kept the Italian citizenship link unbroken under jure sanguinis, passing a dormant right to Italian citizenship alongside his U.S. citizenship by birth. Known as James, he married Hazel Marie Phillips in 1941 and worked for the Chicago Park District.',
         records: [
           {
             title: 'Birth Certificate (Oct 3, 1915)',
@@ -1049,12 +1125,13 @@
       },
       tjp42: {
         id: 'tjp42',
-        gen: 'Generation 3 &bull; Chicago to Frankfort',
+        gen: 'F &bull; Generation 3 &bull; Chicago to Frankfort',
         name: 'Thomas James Parrillo',
         dates: 'Mar 12, 1942',
         place: 'Chicago &rarr; Frankfort &rarr; Oakbrook Terrace',
         citizenBadge: '🇺🇸 U.S. Citizen (1942)',
-        story: 'Born at St. Luke’s Hospital in Chicago on March 12, 1942, Thomas James Parrillo married Dorothy Eugenia Siwinski in Chicago on May 10, 1964. They raised Linda, Sharon, Victoria, and Jake in Chicago, Palos Township, and Frankfort, Illinois.',
+        jsBadge: '🇮🇹 Dormant Italian Citizenship',
+        story: 'Born at St. Luke’s Hospital in Chicago on March 12, 1942, Thomas James Parrillo carried the unbroken jure sanguinis line forward from his father Vincenzo. He married Dorothy Eugenia Siwinski in Chicago on May 10, 1964, and they raised Linda, Sharon, Victoria, and Jake in Chicago, Palos Township, and Frankfort, Illinois.',
         records: [
           {
             title: 'Birth Certificate (Mar 12, 1942)',
@@ -1148,13 +1225,14 @@
       },
       jake: {
         id: 'jake',
-        gen: 'Generation 4 &bull; Frankfort to Downers Grove',
+        gen: 'Me &bull; Generation 4 &bull; Frankfort to Downers Grove',
         name: 'Thomas Jacobe Parrillo',
         altName: 'Jake Parrillo',
         dates: 'Apr 6, 1978',
         place: 'Evergreen Park &rarr; Elmhurst &rarr; Downers Grove',
         citizenBadge: '🇺🇸 U.S. Citizen (1978)',
-        story: 'Raised in Frankfort, Illinois, Thomas Jacobe ("Jake") Parrillo married Natalie Kristen Moran in Chicago on September 6, 2008. After starting their family in Elmhurst, they settled on Grand Avenue in Downers Grove, where Jake gathered these vital records and translations.',
+        jsBadge: '🇮🇹 Applied Sept 2026 (Old Rules)',
+        story: 'Raised in Frankfort, Illinois, Thomas Jacobe ("Jake") Parrillo married Natalie Kristen Moran in Chicago on September 6, 2008. In September 2026, Jake submitted the family’s jure sanguinis application at the Italian Consulate in Chicago along with his three children, grandfathered under the old rules because the appointment was booked before Italy changed the law.',
         records: [
           {
             title: 'Birth Certificate (Apr 6, 1978)',
@@ -1201,7 +1279,8 @@
         dates: 'Dec 18, 2009',
         place: 'Hinsdale / Downers Grove, IL',
         citizenBadge: '🇺🇸 U.S. Citizen (2009)',
-        story: 'Born on December 18, 2009, Eloise carries the Parrillo story into its fifth documented generation in America.',
+        jsBadge: '🇮🇹 Applied Sept 2026',
+        story: 'Born on December 18, 2009, Eloise applied for recognition of Italian citizenship jure sanguinis with her dad and siblings in September 2026.',
         records: [
           {
             title: 'Birth Certificate (Dec 18, 2009)',
@@ -1219,7 +1298,8 @@
         dates: 'Jun 10, 2012',
         place: 'Hinsdale / Downers Grove, IL',
         citizenBadge: '🇺🇸 U.S. Citizen (2012)',
-        story: 'Born on June 10, 2012, Sadie is part of the generation tracing straight back to Ricigliano, Italy.',
+        jsBadge: '🇮🇹 Applied Sept 2026',
+        story: 'Born on June 10, 2012, Sadie applied for recognition of Italian citizenship jure sanguinis with her dad and siblings in September 2026.',
         records: [
           {
             title: 'Birth Certificate (Jun 10, 2012)',
@@ -1237,7 +1317,8 @@
         dates: 'Oct 21, 2014',
         place: 'Hinsdale / Downers Grove, IL',
         citizenBadge: '🇺🇸 U.S. Citizen (2014)',
-        story: 'Born on October 21, 2014, Frankie carries the Thomas name shared with his dad and great-great-grandfather.',
+        jsBadge: '🇮🇹 Applied Sept 2026',
+        story: 'Born on October 21, 2014, Frankie carries the Thomas name shared with his dad and great-great-grandfather, and applied for recognition of Italian citizenship in September 2026.',
         records: [
           {
             title: 'Birth Certificate (Oct 21, 2014)',
@@ -1250,38 +1331,38 @@
     };
 
     const GENERATIONS = [
-      { tag: '1889&ndash;1968 &bull; The Crossing from Ricigliano', ids: ['tommaso', 'maria'], couple: true },
-      { tag: '1915&ndash;1971 &bull; First Generation in Chicago', ids: ['vincenzo_jr', 'hazel'], couple: true },
-      { tag: '1942&ndash;Present &bull; Chicago to Frankfort', ids: ['tjp42', 'dorothy'], couple: true },
-      { tag: '1965&ndash;Present &bull; Frankfort to Downers Grove', ids: ['jake', 'natalie'], couple: true, siblings: ['linda', 'sharon', 'victoria'] },
+      { tag: 'GGF &bull; 1889&ndash;1968 &bull; The Crossing from Ricigliano', ids: ['tommaso', 'maria'], couple: true, linkLabel: 'Unbroken link passed at birth' },
+      { tag: 'GF &bull; 1915&ndash;1971 &bull; First Generation in Chicago', ids: ['vincenzo_jr', 'hazel'], couple: true, linkLabel: 'Dormant citizenship passed' },
+      { tag: 'F &bull; 1942&ndash;Present &bull; Chicago to Frankfort', ids: ['tjp42', 'dorothy'], couple: true, linkLabel: 'Dormant citizenship passed' },
+      { tag: 'Me &bull; 1965&ndash;Present &bull; Frankfort to Downers Grove', ids: ['jake', 'natalie'], couple: true, siblings: ['linda', 'sharon', 'victoria'], linkLabel: 'Applied Sept 2026 (Old Rules)' },
       { tag: '2009&ndash;Present &bull; The Next Chapter', ids: ['eloise', 'sadie', 'frankie'], couple: false }
     ];
 
     const CHAPTERS = [
       {
         label: 'Chapter 1 of 4 &bull; Ricigliano to Philadelphia',
-        text: 'Born in Ricigliano, Italy in 1891, Tommaso Parrilli sailed from Naples aboard the S.S. Taormina in July 1909, landed in Philadelphia, and married Maria Sabia in Chicago in 1912.',
+        text: 'Born in Ricigliano, Italy in 1891, Tommaso Parrilli sailed from Naples aboard the S.S. Taormina in July 1909, landed in Philadelphia, and married Maria Sabia in Chicago in 1912. He never naturalized.',
         highlight: ['tommaso', 'maria'],
         stop: 1,
         fillWidth: '20%'
       },
       {
-        label: 'Chapter 2 of 4 &bull; South Side Roots',
-        text: 'Born on W. 24th Place in 1915 and baptized at Santa Maria Incoronata, Vincenzo Rosario Parrilli became the first U.S. citizen in our direct line. Known as James, he married Hazel Marie Phillips in 1941.',
+        label: 'Chapter 2 of 4 &bull; Unbroken Line in Chicago',
+        text: 'Born on W. 24th Place in 1915 to an Italian citizen, Vincenzo Rosario Parrilli kept the jure sanguinis link unbroken. Known as James, he married Hazel Marie Phillips in 1941.',
         highlight: ['vincenzo_jr', 'hazel'],
         stop: 2,
         fillWidth: '40%'
       },
       {
         label: 'Chapter 3 of 4 &bull; Chicago to Frankfort',
-        text: 'Thomas James Parrillo was born in 1942 and married Dorothy Eugenia Siwinski in 1964, raising Linda, Sharon, Victoria, and Jake.',
+        text: 'Thomas James Parrillo was born in 1942 with dormant Italian citizenship passed from his father, and married Dorothy Eugenia Siwinski in 1964.',
         highlight: ['tjp42', 'dorothy'],
         stop: 3,
         fillWidth: '60%'
       },
       {
         label: 'Chapter 4 of 4 &bull; Grand Avenue, Downers Grove',
-        text: 'Jake and Natalie married in 2008 and settled in Downers Grove, raising Eloise, Sadie, and Frankie in the next chapter of the Parrillo story.',
+        text: 'In September 2026, Jake and his three children (Eloise, Sadie, and Frankie) applied for recognition of Italian citizenship at the Chicago Consulate, grandfathered under the old rules.',
         highlight: ['jake', 'natalie', 'eloise', 'sadie', 'frankie'],
         stop: 4,
         fillWidth: '80%'
@@ -1299,7 +1380,12 @@
           ${altMarkup}
           <div class="card-dates">${p.dates}</div>
           <div class="card-place">${p.place}</div>
-          ${p.citizenBadge ? `<div class="citizen-badge">${p.citizenBadge}</div>` : ''}
+          ${(p.citizenBadge || p.jsBadge) ? `
+            <div class="badge-group">
+              ${p.citizenBadge ? `<div class="citizen-badge">${p.citizenBadge}</div>` : ''}
+              ${p.jsBadge ? `<div class="js-badge">${p.jsBadge}</div>` : ''}
+            </div>
+          ` : ''}
           <div class="card-footer">
             <span>${p.records.length} record${p.records.length > 1 ? 's' : ''} &rarr;</span>
             ${p.altName ? `<span class="alt-hint">hover for name</span>` : ''}
@@ -1357,17 +1443,19 @@
           if (gIdx === 3) {
             html += `
               <div class="connector">
-                <svg viewBox="0 0 560 46" preserveAspectRatio="none">
-                  <path class="draw-line" style="animation-delay:${lineDelay}s" d="M 280 0 L 280 22 M 90 22 L 470 22 M 90 22 L 90 46 M 280 22 L 280 46 M 470 22 L 470 46" />
+                <svg viewBox="0 0 560 58" preserveAspectRatio="none">
+                  <path class="draw-line" style="animation-delay:${lineDelay}s" d="M 280 0 L 280 28 M 90 28 L 470 28 M 90 28 L 90 58 M 280 28 L 280 58 M 470 28 L 470 58" />
                 </svg>
+                ${gen.linkLabel ? `<span class="connector-label">${gen.linkLabel}</span>` : ''}
               </div>
             `;
           } else {
             html += `
               <div class="connector">
-                <svg viewBox="0 0 120 46" preserveAspectRatio="none">
-                  <path class="draw-line" style="animation-delay:${lineDelay}s" d="M 60 0 L 60 46" />
+                <svg viewBox="0 0 120 58" preserveAspectRatio="none">
+                  <path class="draw-line" style="animation-delay:${lineDelay}s" d="M 60 0 L 60 58" />
                 </svg>
+                ${gen.linkLabel ? `<span class="connector-label">${gen.linkLabel}</span>` : ''}
               </div>
             `;
           }
