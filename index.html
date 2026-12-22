@@ -38,6 +38,71 @@
       overflow-x: hidden;
     }
 
+    body.locked { overflow: hidden; }
+
+    /* Password Gate */
+    #pw-gate {
+      position: fixed;
+      inset: 0;
+      background: var(--forest);
+      color: #faf6f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 9999;
+    }
+
+    #pw-gate.hidden { display: none; }
+
+    .pw-box {
+      background: var(--bg-card);
+      color: var(--ink);
+      border-top: 5px solid var(--gold);
+      border-radius: 16px;
+      padding: 2rem 1.85rem;
+      width: 100%;
+      max-width: 380px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .pw-box h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--forest);
+      font-size: 1.65rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .pw-box p {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .pw-input {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      margin-bottom: 0.8rem;
+      font-family: inherit;
+    }
+
+    .pw-input:focus {
+      outline: none;
+      border-color: var(--forest);
+    }
+
+    .pw-error {
+      color: var(--terracotta);
+      font-size: 0.82rem;
+      min-height: 1.2rem;
+      margin-top: 0.55rem;
+      font-weight: 500;
+    }
+
     /* Header */
     header {
       background: var(--forest);
@@ -936,6 +1001,19 @@
 </head>
 <body>
 
+  <!-- Password Gate -->
+  <div id="pw-gate">
+    <div class="pw-box">
+      <h2>The Parrillo Story</h2>
+      <p>Enter the family password to view this archive.</p>
+      <form id="pw-form">
+        <input type="password" id="pw-input" class="pw-input" placeholder="Password" autocomplete="off" required />
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Enter Archive</button>
+        <div id="pw-error" class="pw-error"></div>
+      </form>
+    </div>
+  </div>
+
   <header>
     <div class="eyebrow">1891 &ndash; Present</div>
     <h1>The Parrillo Story</h1>
@@ -1713,6 +1791,32 @@
         card.classList.remove('highlighted', 'dimmed');
       });
     }
+
+    // Password Gate Logic
+    const SITE_PASSWORD = 'coloma';
+    const pwGate = document.getElementById('pw-gate');
+    const pwForm = document.getElementById('pw-form');
+    const pwInput = document.getElementById('pw-input');
+    const pwError = document.getElementById('pw-error');
+
+    if (sessionStorage.getItem('parrillo_unlocked') === 'true') {
+      pwGate.classList.add('hidden');
+    } else {
+      document.body.classList.add('locked');
+    }
+
+    pwForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (pwInput.value.trim().toLowerCase() === SITE_PASSWORD) {
+        sessionStorage.setItem('parrillo_unlocked', 'true');
+        pwGate.classList.add('hidden');
+        document.body.classList.remove('locked');
+      } else {
+        pwError.textContent = 'Incorrect password. Please try again.';
+        pwInput.value = '';
+        pwInput.focus();
+      }
+    });
 
     document.getElementById('startTourBtn').addEventListener('click', () => goToChapter(0));
     document.getElementById('tourPrev').addEventListener('click', () => {
