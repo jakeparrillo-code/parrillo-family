@@ -495,7 +495,7 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 0.3rem;
+      gap: 0.25rem;
       margin-top: 0.55rem;
     }
 
@@ -511,17 +511,12 @@
       border-radius: 999px;
     }
 
-    .js-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
+    .js-note {
       font-size: 0.68rem;
-      font-weight: 600;
+      font-weight: 500;
+      font-style: italic;
       color: #8f3f23;
-      background: var(--terracotta-soft);
-      border: 1px solid rgba(184, 93, 59, 0.28);
-      padding: 0.2rem 0.55rem;
-      border-radius: 999px;
+      padding-left: 0.15rem;
     }
 
     .card-footer {
@@ -882,7 +877,7 @@
 
   <main>
     <div class="lineage-banner">
-      <strong>The Unbroken <em>Jure Sanguinis</em> Line:</strong> Because Tommaso never naturalized as a U.S. citizen, Italian citizenship passed quietly by blood from generation to generation. Under Italy&rsquo;s principle of <em>jure sanguinis</em>, it remained dormant and unrecognized in Vincenzo and Thomas James until Jake and his three children applied together at the Chicago Consulate in September 2026, grandfathered under the old rules.
+      <strong>The Unbroken <em>Jure Sanguinis</em> Line:</strong> Because Tommaso never naturalized as a U.S. citizen, Italian citizenship passed quietly by blood from generation to generation. Under Italy&rsquo;s principle of <em>jure sanguinis</em>, it remained unrecognized (<em>non riconosciuta</em>) in Vincenzo and Thomas James until Jake and his three children applied together at the Chicago Consulate in September 2026, grandfathered under the old rules.
       <br />
       <span class="lineage-chain">GGF (Tommaso) &rarr; GF (Vincenzo) &rarr; F (Thomas) &rarr; Jake &amp; Kids (Applied Sept 2026)</span>
     </div>
@@ -932,7 +927,7 @@
         dates: 'Dec 27, 1891 &ndash; Jul 8, 1957',
         place: 'Ricigliano, Italy &rarr; Philadelphia &rarr; Chicago',
         citizenBadge: '🇮🇹 Italian Citizen (Never Naturalized)',
-        jsBadge: 'Unbroken Link Begins Here',
+        jsNote: 'Unbroken link begins here',
         story: 'Born in Ricigliano, Italy on December 27, 1891 to Vincenzo Parrilli and Lucia Turturiello, Tommaso sailed from Naples aboard the S.S. Taormina and arrived in Philadelphia on July 31, 1909 at age 17. Settling in Chicago, he married Maria Sabia in 1912, worked as a newsboy and later a custodian at the Terminal Building, and lived at 227 W. 24th Place, 2260 S. Wentworth Avenue, and 2810 S. Wentworth Avenue. Though he filed two Declarations of Intention, he never naturalized, keeping the family Italian lineage unbroken.',
         records: [
           {
@@ -1054,8 +1049,8 @@
         dates: 'Oct 3, 1915 &ndash; Mar 9, 1971',
         place: '227 W. 24th Pl. & 2948 S. Emerald, Chicago',
         citizenBadge: '🇺🇸 U.S. Citizen (1915)',
-        jsBadge: '🇮🇹 Dormant Citizenship Passed at Birth',
-        story: 'Because Tommaso never naturalized, Vincenzo was born to an Italian citizen on October 3, 1915 and baptized October 17, 1915 at Santa Maria Incoronata. That single fact kept the Italian citizenship link unbroken under jure sanguinis, passing a dormant right to Italian citizenship alongside his U.S. citizenship by birth. Known as James, he married Hazel Marie Phillips in 1941 and worked for the Chicago Park District.',
+        jsNote: '🇮🇹 Unrecognized (non riconosciuta)',
+        story: 'Because Tommaso never naturalized, Vincenzo was born to an Italian citizen on October 3, 1915 and baptized October 17, 1915 at Santa Maria Incoronata. That single fact kept the Italian citizenship link unbroken under jure sanguinis, passing an unrecognized right to Italian citizenship alongside his U.S. citizenship by birth. Known as James, he married Hazel Marie Phillips in 1941 and worked for the Chicago Park District.',
         records: [
           {
             title: 'Birth Certificate (Oct 3, 1915)',
@@ -1128,10 +1123,10 @@
         gen: 'F &bull; Generation 3 &bull; Chicago to Frankfort',
         name: 'Thomas James Parrillo',
         dates: 'Mar 12, 1942',
-        place: 'Chicago &rarr; Frankfort &rarr; Oakbrook Terrace',
+        place: 'Chicago &rarr; Hickory Hills (Palos Twp) &rarr; Frankfort &rarr; Oakbrook Terrace',
         citizenBadge: '🇺🇸 U.S. Citizen (1942)',
-        jsBadge: '🇮🇹 Dormant Italian Citizenship',
-        story: 'Born at St. Luke’s Hospital in Chicago on March 12, 1942, Thomas James Parrillo carried the unbroken jure sanguinis line forward from his father Vincenzo. He married Dorothy Eugenia Siwinski in Chicago on May 10, 1964, and they raised Linda, Sharon, Victoria, and Jake in Chicago, Palos Township, and Frankfort, Illinois.',
+        jsNote: '🇮🇹 Unrecognized (non riconosciuta)',
+        story: 'Born at St. Luke’s Hospital in Chicago on March 12, 1942, Thomas James Parrillo carried the unbroken jure sanguinis line forward from his father Vincenzo. He married Dorothy Eugenia Siwinski in Chicago on May 10, 1964, and they raised Linda, Sharon, Victoria, and Jake in Chicago, Hickory Hills (Palos Township), and Frankfort before later moving to Oakbrook Terrace.',
         records: [
           {
             title: 'Birth Certificate (Mar 12, 1942)',
@@ -1165,11 +1160,16 @@
         gen: 'Generation 3 &bull; Chicago to Frankfort',
         name: 'Dorothy Eugenia Siwinski',
         dates: 'Jul 12, 1943',
-        place: 'Chicago &rarr; Frankfort &rarr; Oakbrook Terrace',
+        place: 'Chicago &rarr; Hickory Hills (Palos Twp) &rarr; Frankfort &rarr; Oakbrook Terrace',
         spouse: true,
         citizenBadge: '🇺🇸 U.S. Citizen (1943)',
-        story: 'Born in Chicago on July 12, 1943, Dorothy Eugenia Siwinski married Thomas James Parrillo in May 1964 and raised Linda, Sharon, Victoria, and Jake.',
+        story: 'Born in Chicago on July 12, 1943, Dorothy Eugenia Siwinski married Thomas James Parrillo in May 1964 and raised Linda, Sharon, Victoria, and Jake in Chicago, Hickory Hills (Palos Township), and Frankfort before later moving to Oakbrook Terrace.',
         records: [
+          {
+            title: 'Birth Certificate (Jul 12, 1943)',
+            note: 'Cook County / Illinois vital record.',
+            orig: 'https://drive.google.com/file/d/1zMI9fDgYcjhct9qrFV5WiYSKnZhc0S24/view?usp=sharing'
+          },
           {
             title: 'Marriage Certificate (May 10, 1964)',
             note: 'Cook County record.',
@@ -1198,12 +1198,12 @@
         gen: 'Generation 4 &bull; Sibling',
         name: 'Sharon Jennifer Parrillo',
         dates: 'Jan 10, 1969',
-        place: 'Chicago / Palos Twp, Illinois',
-        story: 'Born on January 10, 1969 at Holy Cross Hospital in Chicago, Illinois, Sharon Jennifer Parrillo grew up with the family in Palos Township and Frankfort.',
+        place: 'Chicago / Hickory Hills (Palos Twp), Illinois',
+        story: 'Born on January 10, 1969 at Holy Cross Hospital in Chicago, Illinois, Sharon Jennifer Parrillo grew up with the family in Hickory Hills (Palos Township) and Frankfort.',
         records: [
           {
             title: 'Birth Certificate (Jan 10, 1969)',
-            note: 'Holy Cross Hospital, Chicago. Residence: 8842 West 89th Street, Palos Twp.',
+            note: 'Holy Cross Hospital, Chicago. Residence: 8842 West 89th Street, Hickory Hills (Palos Twp).',
             orig: 'https://drive.google.com/file/d/1C0U2PxHzGXBarDPbx_ujZzW8e2_4KdI2/view?usp=drivesdk'
           }
         ]
@@ -1229,10 +1229,10 @@
         name: 'Thomas Jacobe Parrillo',
         altName: 'Jake Parrillo',
         dates: 'Apr 6, 1978',
-        place: 'Evergreen Park &rarr; Elmhurst &rarr; Downers Grove',
+        place: 'Evergreen Park &rarr; Frankfort &rarr; Elmhurst &rarr; Downers Grove',
         citizenBadge: '🇺🇸 U.S. Citizen (1978)',
-        jsBadge: '🇮🇹 Applied Sept 2026 (Old Rules)',
-        story: 'Raised in Frankfort, Illinois, Thomas Jacobe ("Jake") Parrillo married Natalie Kristen Moran in Chicago on September 6, 2008. In September 2026, Jake submitted the family’s jure sanguinis application at the Italian Consulate in Chicago along with his three children, grandfathered under the old rules because the appointment was booked before Italy changed the law.',
+        jsNote: '🇮🇹 Applied Sept 2026 (Old Rules)',
+        story: 'Raised in Frankfort, Illinois, Thomas Jacobe ("Jake") Parrillo married Natalie Kristen Moran in Chicago on September 6, 2008. They lived in Elmhurst for almost 10 years before moving to Downers Grove. In September 2026, Jake submitted the family’s jure sanguinis application at the Italian Consulate in Chicago along with his three children, grandfathered under the old rules.',
         records: [
           {
             title: 'Birth Certificate (Apr 6, 1978)',
@@ -1259,10 +1259,10 @@
         gen: 'Generation 4 &bull; Frankfort to Downers Grove',
         name: 'Natalie Kristen Moran',
         dates: 'Jul 12, 1981',
-        place: 'St. Joseph, IN &rarr; Naperville &rarr; Downers Grove',
+        place: 'St. Joseph, Indiana &rarr; Naperville &rarr; Elmhurst &rarr; Downers Grove',
         spouse: true,
         citizenBadge: '🇺🇸 U.S. Citizen (1981)',
-        story: 'Born in St. Joseph, Indiana and raised in Naperville, Natalie Kristen Moran married Jake Parrillo in Chicago on September 6, 2008. Together they raise Eloise, Sadie, and Frankie in Downers Grove, Illinois.',
+        story: 'Born in St. Joseph, Indiana and raised in Naperville, Natalie Kristen Moran married Jake Parrillo in Chicago on September 6, 2008. After nearly 10 years in Elmhurst, they moved to Downers Grove, Illinois, where they raise Eloise, Sadie, and Frankie.',
         records: [
           {
             title: 'Marriage Certificate (Sep 6, 2008)',
@@ -1277,14 +1277,14 @@
         gen: 'Generation 5 &bull; The Next Chapter',
         name: 'Eloise Natalie Parrillo',
         dates: 'Dec 18, 2009',
-        place: 'Hinsdale / Downers Grove, IL',
+        place: 'Hinsdale / Elmhurst &rarr; Downers Grove, IL',
         citizenBadge: '🇺🇸 U.S. Citizen (2009)',
-        jsBadge: '🇮🇹 Applied Sept 2026',
-        story: 'Born on December 18, 2009, Eloise applied for recognition of Italian citizenship jure sanguinis with her dad and siblings in September 2026.',
+        jsNote: '🇮🇹 Applied Sept 2026',
+        story: 'Born on December 18, 2009 while the family lived in Elmhurst, Eloise applied for recognition of Italian citizenship jure sanguinis with her dad and siblings in September 2026.',
         records: [
           {
             title: 'Birth Certificate (Dec 18, 2009)',
-            note: 'Adventist Hinsdale Hospital, DuPage County.',
+            note: 'Adventist Hinsdale Hospital, DuPage County. Residence: 274 N. Indiana St., Elmhurst.',
             orig: 'https://drive.google.com/file/d/14zBIYfl0R0YXUSitEhqVptC6KBfMRq9Q/view?usp=drivesdk',
             it: 'https://drive.google.com/file/d/10Sxih65QQfGc-qw6B7-enPwYVnZE43VE/view?usp=drivesdk'
           }
@@ -1296,10 +1296,10 @@
         name: 'Sarah Dianne Parrillo',
         altName: 'Sadie Parrillo',
         dates: 'Jun 10, 2012',
-        place: 'Hinsdale / Downers Grove, IL',
+        place: 'Hinsdale / Elmhurst &rarr; Downers Grove, IL',
         citizenBadge: '🇺🇸 U.S. Citizen (2012)',
-        jsBadge: '🇮🇹 Applied Sept 2026',
-        story: 'Born on June 10, 2012, Sadie applied for recognition of Italian citizenship jure sanguinis with her dad and siblings in September 2026.',
+        jsNote: '🇮🇹 Applied Sept 2026',
+        story: 'Born on June 10, 2012 while the family lived in Elmhurst, Sadie applied for recognition of Italian citizenship jure sanguinis with her dad and siblings in September 2026.',
         records: [
           {
             title: 'Birth Certificate (Jun 10, 2012)',
@@ -1315,10 +1315,10 @@
         name: 'Thomas Francis Parrillo',
         altName: 'Frankie Parrillo',
         dates: 'Oct 21, 2014',
-        place: 'Hinsdale / Downers Grove, IL',
+        place: 'Hinsdale / Elmhurst &rarr; Downers Grove, IL',
         citizenBadge: '🇺🇸 U.S. Citizen (2014)',
-        jsBadge: '🇮🇹 Applied Sept 2026',
-        story: 'Born on October 21, 2014, Frankie carries the Thomas name shared with his dad and great-great-grandfather, and applied for recognition of Italian citizenship in September 2026.',
+        jsNote: '🇮🇹 Applied Sept 2026',
+        story: 'Born on October 21, 2014 while the family lived in Elmhurst, Frankie carries the Thomas name shared with his dad and great-great-grandfather, and applied for recognition of Italian citizenship in September 2026.',
         records: [
           {
             title: 'Birth Certificate (Oct 21, 2014)',
@@ -1332,8 +1332,8 @@
 
     const GENERATIONS = [
       { tag: 'GGF &bull; 1889&ndash;1968 &bull; The Crossing from Ricigliano', ids: ['tommaso', 'maria'], couple: true, linkLabel: 'Unbroken link passed at birth' },
-      { tag: 'GF &bull; 1915&ndash;1971 &bull; First Generation in Chicago', ids: ['vincenzo_jr', 'hazel'], couple: true, linkLabel: 'Dormant citizenship passed' },
-      { tag: 'F &bull; 1942&ndash;Present &bull; Chicago to Frankfort', ids: ['tjp42', 'dorothy'], couple: true, linkLabel: 'Dormant citizenship passed' },
+      { tag: 'GF &bull; 1915&ndash;1971 &bull; First Generation in Chicago', ids: ['vincenzo_jr', 'hazel'], couple: true, linkLabel: 'Unrecognized citizenship passed' },
+      { tag: 'F &bull; 1942&ndash;Present &bull; Chicago to Frankfort', ids: ['tjp42', 'dorothy'], couple: true, linkLabel: 'Unrecognized citizenship passed' },
       { tag: 'Me &bull; 1965&ndash;Present &bull; Frankfort to Downers Grove', ids: ['jake', 'natalie'], couple: true, siblings: ['linda', 'sharon', 'victoria'], linkLabel: 'Applied Sept 2026 (Old Rules)' },
       { tag: '2009&ndash;Present &bull; The Next Chapter', ids: ['eloise', 'sadie', 'frankie'], couple: false }
     ];
@@ -1355,14 +1355,14 @@
       },
       {
         label: 'Chapter 3 of 4 &bull; Chicago to Frankfort',
-        text: 'Thomas James Parrillo was born in 1942 with dormant Italian citizenship passed from his father, and married Dorothy Eugenia Siwinski in 1964.',
+        text: 'Thomas James Parrillo was born in 1942 with unrecognized Italian citizenship passed from his father, and married Dorothy Eugenia Siwinski in 1964.',
         highlight: ['tjp42', 'dorothy'],
         stop: 3,
         fillWidth: '60%'
       },
       {
         label: 'Chapter 4 of 4 &bull; Grand Avenue, Downers Grove',
-        text: 'In September 2026, Jake and his three children (Eloise, Sadie, and Frankie) applied for recognition of Italian citizenship at the Chicago Consulate, grandfathered under the old rules.',
+        text: 'After nearly 10 years in Elmhurst, Jake and Natalie moved to Downers Grove. In September 2026, Jake and their three children applied for recognition of Italian citizenship at the Chicago Consulate, grandfathered under the old rules.',
         highlight: ['jake', 'natalie', 'eloise', 'sadie', 'frankie'],
         stop: 4,
         fillWidth: '80%'
@@ -1380,10 +1380,10 @@
           ${altMarkup}
           <div class="card-dates">${p.dates}</div>
           <div class="card-place">${p.place}</div>
-          ${(p.citizenBadge || p.jsBadge) ? `
+          ${(p.citizenBadge || p.jsNote) ? `
             <div class="badge-group">
               ${p.citizenBadge ? `<div class="citizen-badge">${p.citizenBadge}</div>` : ''}
-              ${p.jsBadge ? `<div class="js-badge">${p.jsBadge}</div>` : ''}
+              ${p.jsNote ? `<div class="js-note">${p.jsNote}</div>` : ''}
             </div>
           ` : ''}
           <div class="card-footer">
