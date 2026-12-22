@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
-<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet" />
   <title>The Parrillo Story</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e3a2f'/%3E%3Ccircle cx='32' cy='32' r='23' fill='none' stroke='%23d4a373' stroke-width='2'/%3E%3Ctext x='32' y='43' font-family='Georgia, serif' font-size='32' font-weight='bold' text-anchor='middle' fill='%23faf6f0'%3EP%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -246,8 +246,81 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
+      align-items: stretch;
       gap: 1rem;
       width: 100%;
+    }
+
+    /* Layout for Generation 4: Main couple centered + siblings off to the side */
+    .gen-with-siblings {
+      position: relative;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .couple-pair {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: 0.85rem;
+      flex-wrap: nowrap;
+    }
+
+    .siblings-branch {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      padding: 0.8rem 0.85rem;
+      background: rgba(240, 232, 218, 0.45);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      max-width: 245px;
+    }
+
+    .siblings-label {
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 0.1rem;
+    }
+
+    .sibling-mini {
+      background: #faf7f2;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 0.7rem;
+      cursor: pointer;
+      opacity: 0.84;
+      transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .sibling-mini:hover {
+      opacity: 1;
+      transform: translateX(-2px);
+      border-left-color: var(--gold);
+    }
+
+    .sibling-mini .sib-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .sibling-mini .sib-meta {
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      margin-top: 0.15rem;
     }
 
     /* Self-drawing vertical connector between generations */
@@ -308,8 +381,9 @@
       background: #fcfaf6;
     }
 
-    .person-card.dimmed {
-      opacity: 0.28 !important;
+    .person-card.dimmed,
+    .sibling-mini.dimmed {
+      opacity: 0.25 !important;
       transform: scale(0.98) !important;
     }
 
@@ -317,6 +391,12 @@
       border-top-color: var(--terracotta);
       box-shadow: 0 0 0 3px rgba(184, 93, 59, 0.26), 0 16px 36px rgba(30, 58, 47, 0.15);
       transform: translateY(-4px) scale(1.02) !important;
+    }
+
+    .sibling-mini.highlighted {
+      opacity: 1 !important;
+      border-color: var(--gold);
+      background: #fffdf9;
     }
 
     @keyframes cardIn {
@@ -659,9 +739,21 @@
       color: var(--ink-muted);
     }
 
+    @media (min-width: 960px) {
+      .siblings-branch {
+        position: absolute;
+        left: calc(50% + 285px);
+        top: 50%;
+        transform: translateY(-50%);
+        width: 225px;
+      }
+    }
+
     @media (max-width: 700px) {
+      .couple-pair { flex-direction: column; align-items: center; width: 100%; }
       .person-card { width: 100%; max-width: 340px; }
       .couple-ampersand { width: 100%; padding: 0.1rem 0; }
+      .siblings-branch { max-width: 340px; width: 100%; }
       .connector { height: 32px; }
       .connector svg { height: 32px; }
       .stop-title { font-size: 0.72rem; }
@@ -1011,11 +1103,10 @@
       },
       linda: {
         id: 'linda',
-        gen: 'Generation 4 &bull; Frankfort to Downers Grove',
+        gen: 'Generation 4 &bull; Sibling',
         name: 'Linda Jeanne Parrillo',
         dates: 'Feb 15, 1965',
         place: 'Chicago, Illinois',
-        citizenBadge: '🇺🇸 U.S. Citizen (1965)',
         story: 'Born on February 15, 1965 at Holy Cross Hospital in Chicago, Illinois, Linda Jeanne Parrillo is the eldest child of Thomas James Parrillo and Dorothy Jean Siwinski.',
         records: [
           {
@@ -1027,11 +1118,10 @@
       },
       sharon: {
         id: 'sharon',
-        gen: 'Generation 4 &bull; Frankfort to Downers Grove',
+        gen: 'Generation 4 &bull; Sibling',
         name: 'Sharon Jennifer Parrillo',
         dates: 'Jan 10, 1969',
         place: 'Chicago / Palos Twp, Illinois',
-        citizenBadge: '🇺🇸 U.S. Citizen (1969)',
         story: 'Born on January 10, 1969 at Holy Cross Hospital in Chicago, Illinois, Sharon Jennifer Parrillo grew up with the family in Palos Township and Frankfort.',
         records: [
           {
@@ -1043,11 +1133,10 @@
       },
       victoria: {
         id: 'victoria',
-        gen: 'Generation 4 &bull; Frankfort to Downers Grove',
+        gen: 'Generation 4 &bull; Sibling',
         name: 'Victoria Joy Parrillo',
         dates: 'Sep 19, 1976',
         place: 'Evergreen Park / Frankfort, Illinois',
-        citizenBadge: '🇺🇸 U.S. Citizen (1976)',
         story: 'Born on September 19, 1976 at Little Company of Mary Hospital in Evergreen Park, Illinois, Victoria Joy Parrillo grew up on Lincoln Lane in Frankfort.',
         records: [
           {
@@ -1164,7 +1253,7 @@
       { tag: '1889&ndash;1968 &bull; The Crossing from Ricigliano', ids: ['tommaso', 'maria'], couple: true },
       { tag: '1915&ndash;1971 &bull; First Generation in Chicago', ids: ['vincenzo_jr', 'hazel'], couple: true },
       { tag: '1942&ndash;Present &bull; Chicago to Frankfort', ids: ['tjp42', 'dorothy'], couple: true },
-      { tag: '1965&ndash;Present &bull; Frankfort to Downers Grove', ids: ['linda', 'sharon', 'victoria', 'jake', 'natalie'], couple: false },
+      { tag: '1965&ndash;Present &bull; Frankfort to Downers Grove', ids: ['jake', 'natalie'], couple: true, siblings: ['linda', 'sharon', 'victoria'] },
       { tag: '2009&ndash;Present &bull; The Next Chapter', ids: ['eloise', 'sadie', 'frankie'], couple: false }
     ];
 
@@ -1193,11 +1282,31 @@
       {
         label: 'Chapter 4 of 4 &bull; Grand Avenue, Downers Grove',
         text: 'Jake and Natalie married in 2008 and settled in Downers Grove, raising Eloise, Sadie, and Frankie in the next chapter of the Parrillo story.',
-        highlight: ['linda', 'sharon', 'victoria', 'jake', 'natalie', 'eloise', 'sadie', 'frankie'],
+        highlight: ['jake', 'natalie', 'eloise', 'sadie', 'frankie'],
         stop: 4,
         fillWidth: '80%'
       }
     ];
+
+    function buildCard(id, delay) {
+      const p = PEOPLE[id];
+      const altMarkup = p.altName
+        ? `<div class="name-swap has-alt"><span class="name-primary">${p.name}</span><span class="name-alt">${p.altName}</span></div>`
+        : `<div class="name-swap"><span class="name-primary">${p.name}</span></div>`;
+
+      return `
+        <article class="person-card ${p.spouse ? 'spouse' : ''}" data-id="${p.id}" style="animation-delay:${delay}s" onclick="openDrawer('${p.id}')">
+          ${altMarkup}
+          <div class="card-dates">${p.dates}</div>
+          <div class="card-place">${p.place}</div>
+          ${p.citizenBadge ? `<div class="citizen-badge">${p.citizenBadge}</div>` : ''}
+          <div class="card-footer">
+            <span>${p.records.length} record${p.records.length > 1 ? 's' : ''} &rarr;</span>
+            ${p.altName ? `<span class="alt-hint">hover for name</span>` : ''}
+          </div>
+        </article>
+      `;
+    }
 
     function renderTree() {
       const root = document.getElementById('treeRoot');
@@ -1207,49 +1316,45 @@
         const delayBase = gIdx * 0.2;
         html += `<section class="generation">`;
         html += `<div class="gen-tag">${gen.tag}</div>`;
-        html += `<div class="gen-row">`;
 
-        gen.ids.forEach((id, idx) => {
-          const p = PEOPLE[id];
-          const delay = (delayBase + idx * 0.06).toFixed(2);
-          const altMarkup = p.altName
-            ? `<div class="name-swap has-alt"><span class="name-primary">${p.name}</span><span class="name-alt">${p.altName}</span></div>`
-            : `<div class="name-swap"><span class="name-primary">${p.name}</span></div>`;
+        if (gen.siblings) {
+          html += `<div class="gen-with-siblings">`;
+          html += `<div class="couple-pair">`;
+          html += buildCard(gen.ids[0], (delayBase).toFixed(2));
+          html += `<div class="couple-ampersand">&amp;</div>`;
+          html += buildCard(gen.ids[1], (delayBase + 0.06).toFixed(2));
+          html += `</div>`;
 
-          html += `
-            <article class="person-card ${p.spouse ? 'spouse' : ''}" data-id="${p.id}" style="animation-delay:${delay}s" onclick="openDrawer('${p.id}')">
-              ${altMarkup}
-              <div class="card-dates">${p.dates}</div>
-              <div class="card-place">${p.place}</div>
-              ${p.citizenBadge ? `<div class="citizen-badge">${p.citizenBadge}</div>` : ''}
-              <div class="card-footer">
-                <span>${p.records.length} record${p.records.length > 1 ? 's' : ''} &rarr;</span>
-                ${p.altName ? `<span class="alt-hint">hover for name</span>` : ''}
+          html += `<aside class="siblings-branch" aria-label="Siblings">`;
+          html += `<div class="siblings-label">Siblings (not in citizenship line)</div>`;
+          gen.siblings.forEach(sid => {
+            const sp = PEOPLE[sid];
+            html += `
+              <div class="sibling-mini" data-id="${sp.id}" onclick="openDrawer('${sp.id}')">
+                <div class="sib-name">${sp.name}</div>
+                <div class="sib-meta">b. ${sp.dates}</div>
               </div>
-            </article>
-          `;
+            `;
+          });
+          html += `</aside>`;
+          html += `</div>`;
+        } else {
+          html += `<div class="gen-row">`;
+          gen.ids.forEach((id, idx) => {
+            const delay = (delayBase + idx * 0.06).toFixed(2);
+            html += buildCard(id, delay);
+            if (gen.couple && idx === 0) {
+              html += `<div class="couple-ampersand">&amp;</div>`;
+            }
+          });
+          html += `</div>`;
+        }
 
-          if (gen.couple && idx === 0) {
-            html += `<div class="couple-ampersand">&amp;</div>`;
-          }
-          if (id === 'jake') {
-            html += `<div class="couple-ampersand">&amp;</div>`;
-          }
-        });
-
-        html += `</div></section>`;
+        html += `</section>`;
 
         if (gIdx < GENERATIONS.length - 1) {
           const lineDelay = (delayBase + 0.14).toFixed(2);
-          if (gIdx === 2) {
-            html += `
-              <div class="connector">
-                <svg viewBox="0 0 640 46" preserveAspectRatio="none">
-                  <path class="draw-line" style="animation-delay:${lineDelay}s" d="M 320 0 L 320 22 M 80 22 L 560 22 M 80 22 L 80 46 M 240 22 L 240 46 M 400 22 L 400 46 M 560 22 L 560 46" />
-                </svg>
-              </div>
-            `;
-          } else if (gIdx === 3) {
+          if (gIdx === 3) {
             html += `
               <div class="connector">
                 <svg viewBox="0 0 560 46" preserveAspectRatio="none">
@@ -1353,7 +1458,7 @@
         stop.classList.toggle('active', Number(stop.dataset.stop) === ch.stop);
       });
 
-      document.querySelectorAll('.person-card').forEach(card => {
+      document.querySelectorAll('.person-card, .sibling-mini').forEach(card => {
         const isHit = ch.highlight.includes(card.dataset.id);
         card.classList.toggle('highlighted', isHit);
         card.classList.toggle('dimmed', !isHit);
@@ -1366,7 +1471,7 @@
     function exitTour() {
       currentChapter = -1;
       document.getElementById('tourBar').classList.remove('active');
-      document.querySelectorAll('.person-card').forEach(card => {
+      document.querySelectorAll('.person-card, .sibling-mini').forEach(card => {
         card.classList.remove('highlighted', 'dimmed');
       });
     }
