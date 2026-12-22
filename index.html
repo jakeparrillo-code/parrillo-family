@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+html_content = """<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -21,7 +21,7 @@
       --terracotta-soft: #f5e6df;
       --gold: #c69c6d;
       --border: #dfd5c5;
-      --shadow: 0 10px 30px rgba(30, 58, 47, 0.08);
+      --shadow: 0 8px 24px rgba(30, 58, 47, 0.07);
       --radius: 14px;
     }
 
@@ -43,21 +43,20 @@
       padding: 2.25rem 1.5rem 2rem;
       text-align: center;
       border-bottom: 4px solid var(--gold);
-      position: relative;
     }
 
     header .eyebrow {
-      font-size: 0.78rem;
-      letter-spacing: 0.2em;
+      font-size: 0.8rem;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: #dfc3a0;
       margin-bottom: 0.5rem;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     header h1 {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(2rem, 4.5vw, 3.25rem);
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
       font-weight: 700;
       letter-spacing: -0.01em;
       margin-bottom: 0.45rem;
@@ -65,8 +64,8 @@
 
     header p.subtitle {
       color: #d8e2dc;
-      font-size: 1rem;
-      max-width: 600px;
+      font-size: 1.02rem;
+      max-width: 640px;
       margin: 0 auto 1.35rem;
       font-family: 'Playfair Display', Georgia, serif;
       font-style: italic;
@@ -83,7 +82,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      padding: 0.65rem 1.25rem;
+      padding: 0.65rem 1.35rem;
       border-radius: 999px;
       font-size: 0.9rem;
       font-weight: 600;
@@ -102,22 +101,15 @@
     }
     .btn-primary:hover { background: #a04d2e; }
 
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.1);
-      color: #faf6f0;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-    }
-    .btn-ghost:hover { background: rgba(255, 255, 255, 0.18); }
-
-    /* Journey Map Strip */
+    /* Clean Linear Journey Track */
     .journey-strip {
       background: var(--bg-card);
       border-bottom: 1px solid var(--border);
-      padding: 1.25rem 1.5rem 1.5rem;
+      padding: 1.4rem 1.5rem 1.6rem;
     }
 
     .journey-inner {
-      max-width: 960px;
+      max-width: 900px;
       margin: 0 auto;
     }
 
@@ -127,87 +119,106 @@
       text-transform: uppercase;
       letter-spacing: 0.16em;
       color: var(--ink-muted);
-      margin-bottom: 0.75rem;
+      margin-bottom: 1.1rem;
       font-weight: 600;
     }
 
-    .journey-svg {
-      width: 100%;
-      height: auto;
-      display: block;
-      overflow: visible;
+    .journey-track {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 0 0.5rem;
     }
 
-    .route-path {
-      fill: none;
-      stroke: var(--terracotta);
-      stroke-width: 2.5;
-      stroke-dasharray: 7 7;
-      opacity: 0.75;
+    .journey-line-bg {
+      position: absolute;
+      top: 9px;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: repeating-linear-gradient(
+        to right,
+        var(--border) 0,
+        var(--border) 6px,
+        transparent 6px,
+        transparent 12px
+      );
+      z-index: 1;
     }
 
-    .route-progress {
-      fill: none;
-      stroke: var(--forest);
-      stroke-width: 3;
-      stroke-linecap: round;
-      stroke-dasharray: 900;
-      stroke-dashoffset: 900;
-      transition: stroke-dashoffset 1s ease;
+    .journey-line-fill {
+      position: absolute;
+      top: 8px;
+      left: 10%;
+      height: 4px;
+      background: var(--forest);
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.6s ease;
+      z-index: 2;
+    }
+
+    .journey-stop {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 20%;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: inherit;
     }
 
     .stop-dot {
-      fill: var(--bg-card);
-      stroke: var(--forest);
-      stroke-width: 2.5;
-      transition: fill 0.3s ease, r 0.3s ease;
-      cursor: pointer;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 3px solid var(--forest);
+      margin-bottom: 0.55rem;
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .stop-dot.active {
-      fill: var(--terracotta);
-      stroke: var(--terracotta);
+    .journey-stop:hover .stop-dot {
+      transform: scale(1.15);
     }
 
-    .stop-pulse {
-      fill: var(--terracotta);
-      opacity: 0;
-    }
-
-    .stop-dot.active + .stop-pulse {
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0% { r: 7; opacity: 0.55; }
-      100% { r: 19; opacity: 0; }
+    .journey-stop.active .stop-dot {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 5px rgba(184, 93, 59, 0.2);
+      transform: scale(1.15);
     }
 
     .stop-title {
-      font-family: 'Inter', sans-serif;
-      font-size: 11px;
+      font-size: 0.82rem;
       font-weight: 600;
-      fill: var(--forest);
+      color: var(--forest);
+      line-height: 1.25;
+      margin-bottom: 0.15rem;
     }
 
     .stop-year {
-      font-family: 'Inter', sans-serif;
-      font-size: 10px;
-      fill: var(--ink-muted);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
     }
 
     /* Main Tree Stage */
     main {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 2.5rem 1.25rem 5rem;
+      padding: 2.25rem 1.25rem 5rem;
     }
 
     .tree-hint {
       text-align: center;
       font-size: 0.88rem;
       color: var(--ink-muted);
-      margin-bottom: 2rem;
+      margin-bottom: 1.75rem;
     }
 
     .generation {
@@ -215,7 +226,6 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-bottom: 0;
     }
 
     .gen-tag {
@@ -224,7 +234,7 @@
       letter-spacing: 0.16em;
       color: var(--terracotta);
       background: var(--terracotta-soft);
-      padding: 0.25rem 0.75rem;
+      padding: 0.28rem 0.85rem;
       border-radius: 999px;
       font-weight: 600;
       margin-bottom: 0.9rem;
@@ -234,14 +244,14 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 1.1rem;
+      gap: 1rem;
       width: 100%;
     }
 
     /* Self-drawing vertical connector between generations */
     .connector {
       width: 100%;
-      height: 52px;
+      height: 46px;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -249,8 +259,8 @@
 
     .connector svg {
       width: 100%;
-      max-width: 560px;
-      height: 52px;
+      max-width: 640px;
+      height: 46px;
       overflow: visible;
     }
 
@@ -259,9 +269,9 @@
       stroke: var(--gold);
       stroke-width: 2;
       stroke-linecap: round;
-      stroke-dasharray: 400;
-      stroke-dashoffset: 400;
-      animation: drawLine 0.8s ease forwards;
+      stroke-dasharray: 450;
+      stroke-dashoffset: 450;
+      animation: drawLine 0.7s ease forwards;
     }
 
     @keyframes drawLine {
@@ -274,20 +284,20 @@
       border: 1px solid var(--border);
       border-top: 4px solid var(--forest);
       border-radius: var(--radius);
-      padding: 1.1rem 1.25rem;
-      width: 260px;
+      padding: 1.05rem 1.2rem;
+      width: 245px;
       cursor: pointer;
       box-shadow: var(--shadow);
-      transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.4s ease, border-color 0.25s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, opacity 0.35s ease, border-color 0.22s ease;
       position: relative;
       opacity: 0;
-      transform: translateY(14px);
-      animation: cardIn 0.6s ease forwards;
+      transform: translateY(12px);
+      animation: cardIn 0.55s ease forwards;
     }
 
     .person-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 16px 36px rgba(30, 58, 47, 0.14);
+      box-shadow: 0 14px 32px rgba(30, 58, 47, 0.13);
       border-top-color: var(--terracotta);
     }
 
@@ -303,7 +313,7 @@
 
     .person-card.highlighted {
       border-top-color: var(--terracotta);
-      box-shadow: 0 0 0 3px rgba(184, 93, 59, 0.28), 0 18px 40px rgba(30, 58, 47, 0.16);
+      box-shadow: 0 0 0 3px rgba(184, 93, 59, 0.26), 0 16px 36px rgba(30, 58, 47, 0.15);
       transform: translateY(-4px) scale(1.02) !important;
     }
 
@@ -313,12 +323,12 @@
 
     .name-swap {
       position: relative;
-      min-height: 1.65rem;
+      min-height: 1.6rem;
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 700;
       color: var(--forest);
-      margin-bottom: 0.2rem;
+      margin-bottom: 0.25rem;
     }
 
     .name-swap .name-alt {
@@ -328,43 +338,56 @@
       width: 100%;
       opacity: 0;
       color: var(--terracotta);
-      transition: opacity 0.35s ease;
+      transition: opacity 0.3s ease;
     }
 
     .name-swap .name-primary {
       display: block;
-      transition: opacity 0.35s ease;
+      transition: opacity 0.3s ease;
     }
 
     .person-card:hover .name-swap.has-alt .name-primary { opacity: 0; }
     .person-card:hover .name-swap.has-alt .name-alt { opacity: 1; }
 
     .card-dates {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--ink-muted);
       font-weight: 500;
-      margin-bottom: 0.2rem;
+      margin-bottom: 0.15rem;
     }
 
     .card-place {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--ink-muted);
     }
 
+    .citizen-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-top: 0.55rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--forest);
+      background: var(--bg-soft);
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+    }
+
     .card-footer {
-      margin-top: 0.7rem;
-      padding-top: 0.55rem;
+      margin-top: 0.65rem;
+      padding-top: 0.5rem;
       border-top: 1px dashed var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--forest-light);
       font-weight: 600;
     }
 
     .alt-hint {
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       color: var(--terracotta);
       font-weight: 500;
       font-style: italic;
@@ -376,9 +399,8 @@
       justify-content: center;
       font-family: 'Playfair Display', Georgia, serif;
       font-style: italic;
-      font-size: 1.5rem;
+      font-size: 1.4rem;
       color: var(--gold);
-      padding: 0 0.1rem;
       user-select: none;
     }
 
@@ -390,7 +412,7 @@
       backdrop-filter: blur(2px);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.28s ease;
       z-index: 40;
     }
 
@@ -404,11 +426,11 @@
       top: 0;
       right: 0;
       height: 100%;
-      width: min(460px, 100vw);
+      width: min(470px, 100vw);
       background: var(--bg-card);
       box-shadow: -12px 0 40px rgba(0, 0, 0, 0.18);
       transform: translateX(100%);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 50;
       display: flex;
       flex-direction: column;
@@ -419,15 +441,15 @@
     .drawer-header {
       background: var(--forest);
       color: #faf6f0;
-      padding: 1.6rem 1.5rem 1.35rem;
+      padding: 1.55rem 1.5rem 1.3rem;
       border-bottom: 3px solid var(--gold);
       position: relative;
     }
 
     .drawer-close {
       position: absolute;
-      top: 1.1rem;
-      right: 1.1rem;
+      top: 1rem;
+      right: 1rem;
       background: rgba(255, 255, 255, 0.12);
       color: #faf6f0;
       border: none;
@@ -439,7 +461,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.2s ease;
     }
 
     .drawer-close:hover { background: rgba(255, 255, 255, 0.24); }
@@ -449,23 +470,23 @@
       text-transform: uppercase;
       letter-spacing: 0.16em;
       color: #dfc3a0;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.3rem;
     }
 
     .drawer-header h2 {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.65rem;
+      font-size: 1.6rem;
       line-height: 1.2;
       margin-bottom: 0.25rem;
     }
 
     .drawer-meta {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: #d8e2dc;
     }
 
     .drawer-body {
-      padding: 1.5rem;
+      padding: 1.45rem;
       overflow-y: auto;
       flex: 1;
     }
@@ -476,19 +497,19 @@
       background: var(--terracotta-soft);
       padding: 0.55rem 0.8rem;
       border-radius: 8px;
-      margin-bottom: 1.15rem;
+      margin-bottom: 1.1rem;
       font-weight: 500;
     }
 
     .drawer-story {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--ink);
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.4rem;
       line-height: 1.65;
     }
 
     .drawer-section-title {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
       letter-spacing: 0.15em;
       color: var(--forest);
@@ -501,35 +522,34 @@
     .record-list {
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
-      margin-bottom: 1.5rem;
+      gap: 0.7rem;
+      margin-bottom: 1.45rem;
     }
 
     .record-card {
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 0.85rem 0.95rem;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      padding: 0.82rem 0.95rem;
+      transition: transform 0.18s ease, border-color 0.18s ease;
     }
 
     .record-card:hover {
       transform: translateY(-2px);
       border-color: var(--gold);
-      box-shadow: 0 6px 16px rgba(30, 58, 47, 0.08);
     }
 
     .record-title {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       color: var(--forest);
-      margin-bottom: 0.2rem;
+      margin-bottom: 0.18rem;
     }
 
     .record-note {
       font-size: 0.78rem;
       color: var(--ink-muted);
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.55rem;
     }
 
     .record-links {
@@ -542,15 +562,12 @@
       display: inline-flex;
       align-items: center;
       gap: 0.3rem;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
-      padding: 0.38rem 0.75rem;
+      padding: 0.36rem 0.72rem;
       border-radius: 6px;
       text-decoration: none;
-      transition: transform 0.18s ease, background 0.18s ease;
     }
-
-    .doc-btn:hover { transform: translateY(-1px); }
 
     .doc-btn.orig {
       background: var(--forest);
@@ -579,7 +596,7 @@
       padding: 1.1rem 1.35rem;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
       z-index: 60;
-      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .tour-bar.active { transform: translateX(-50%) translateY(0); }
@@ -621,100 +638,83 @@
     .tour-btn:disabled { opacity: 0.4; cursor: default; }
     .tour-btn.next { background: var(--terracotta); border-color: var(--terracotta); }
 
-    /* Footer */
     footer {
       text-align: center;
-      padding: 2rem 1.25rem 3rem;
+      padding: 1.85rem 1.25rem 2.75rem;
       border-top: 1px solid var(--border);
       background: var(--bg-soft);
       font-size: 0.84rem;
       color: var(--ink-muted);
     }
 
-    footer a {
-      color: var(--forest);
-      font-weight: 600;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    @media (max-width: 640px) {
+    @media (max-width: 700px) {
       .person-card { width: 100%; max-width: 340px; }
       .couple-ampersand { width: 100%; padding: 0.1rem 0; }
-      .connector { height: 34px; }
-      .connector svg { height: 34px; }
+      .connector { height: 32px; }
+      .connector svg { height: 32px; }
+      .stop-title { font-size: 0.72rem; }
+      .stop-year { font-size: 0.65rem; }
     }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="eyebrow">Ricigliano, Italy &bull; 1891 &ndash; Present</div>
+    <div class="eyebrow">1891 &ndash; Present</div>
     <h1>The Parrillo Story</h1>
-    <p class="subtitle">From a hillside town in Campania across the Atlantic to Chicago, Frankfort, and Downers Grove.</p>
+    <p class="subtitle">From a hillside town in Campania, Italy across the Atlantic, landing in Philadelphia and settling in Chicago, Illinois.</p>
     <div class="header-actions">
       <button class="btn btn-primary" id="startTourBtn">&#9654; Play the Story</button>
-      <a class="btn btn-ghost" href="https://drive.google.com/file/d/1m49JjpngZoGSifuUUWzrYidPBWAIEZtM/view?usp=drivesdk" target="_blank" rel="noopener">Translator&rsquo;s Certification</a>
     </div>
   </header>
 
   <section class="journey-strip" aria-label="Family migration route">
     <div class="journey-inner">
       <div class="journey-label">The Journey &bull; S.S. Taormina (July 1909) to Grand Avenue</div>
-      <svg class="journey-svg" viewBox="0 0 880 110">
-        <path class="route-path" d="M 60 55 Q 200 10, 320 55 T 580 55 T 820 55" />
-        <path class="route-progress" id="routeProgress" d="M 60 55 Q 200 10, 320 55 T 580 55 T 820 55" />
+      <div class="journey-track">
+        <div class="journey-line-bg"></div>
+        <div class="journey-line-fill" id="journeyFill"></div>
 
-        <g transform="translate(60, 55)" onclick="goToChapter(0)">
-          <circle class="stop-dot active" r="7" data-stop="0"></circle>
-          <circle class="stop-pulse" r="7"></circle>
-          <text class="stop-title" y="26" text-anchor="middle">Ricigliano (SA)</text>
-          <text class="stop-year" y="40" text-anchor="middle">1891</text>
-        </g>
+        <button class="journey-stop active" data-stop="0" onclick="goToChapter(0)">
+          <span class="stop-dot"></span>
+          <span class="stop-title">Ricigliano, Italy</span>
+          <span class="stop-year">1891</span>
+        </button>
 
-        <g transform="translate(260, 48)" onclick="goToChapter(1)">
-          <circle class="stop-dot" r="7" data-stop="1"></circle>
-          <circle class="stop-pulse" r="7"></circle>
-          <text class="stop-title" y="33" text-anchor="middle">Naples &rarr; Philadelphia</text>
-          <text class="stop-year" y="47" text-anchor="middle">July 1909</text>
-        </g>
+        <button class="journey-stop" data-stop="1" onclick="goToChapter(1)">
+          <span class="stop-dot"></span>
+          <span class="stop-title">Philadelphia</span>
+          <span class="stop-year">July 1909</span>
+        </button>
 
-        <g transform="translate(460, 55)" onclick="goToChapter(2)">
-          <circle class="stop-dot" r="7" data-stop="2"></circle>
-          <circle class="stop-pulse" r="7"></circle>
-          <text class="stop-title" y="26" text-anchor="middle">2810 S. Wentworth</text>
-          <text class="stop-year" y="40" text-anchor="middle">1912 &ndash; 1957</text>
-        </g>
+        <button class="journey-stop" data-stop="2" onclick="goToChapter(2)">
+          <span class="stop-dot"></span>
+          <span class="stop-title">Chicago</span>
+          <span class="stop-year">1912 &ndash; 1957</span>
+        </button>
 
-        <g transform="translate(650, 55)" onclick="goToChapter(3)">
-          <circle class="stop-dot" r="7" data-stop="3"></circle>
-          <circle class="stop-pulse" r="7"></circle>
-          <text class="stop-title" y="26" text-anchor="middle">Frankfort</text>
-          <text class="stop-year" y="40" text-anchor="middle">1964 &ndash; 1978</text>
-        </g>
+        <button class="journey-stop" data-stop="3" onclick="goToChapter(3)">
+          <span class="stop-dot"></span>
+          <span class="stop-title">Frankfort</span>
+          <span class="stop-year">1964 &ndash; 1978</span>
+        </button>
 
-        <g transform="translate(820, 55)" onclick="goToChapter(4)">
-          <circle class="stop-dot" r="7" data-stop="4"></circle>
-          <circle class="stop-pulse" r="7"></circle>
-          <text class="stop-title" y="26" text-anchor="middle">Downers Grove</text>
-          <text class="stop-year" y="40" text-anchor="middle">Present</text>
-        </g>
-      </svg>
+        <button class="journey-stop" data-stop="4" onclick="goToChapter(4)">
+          <span class="stop-dot"></span>
+          <span class="stop-title">Downers Grove</span>
+          <span class="stop-year">Present</span>
+        </button>
+      </div>
     </div>
   </section>
 
   <main>
-    <p class="tree-hint">Click any family member to read their story and open the original &amp; Italian-translated records. Hover over Tommaso or Vincenzo to see how the family name evolved.</p>
-
+    <p class="tree-hint">Click any family member to read their story and open historical records. Hover over Tommaso or Vincenzo to see how the family name evolved.</p>
     <div id="treeRoot"></div>
   </main>
 
   <footer>
-    <p><strong>The Parrillo Story</strong> &mdash; A family archive built from Ricigliano, Cook County, Illinois Department of Public Health, and National Archives records.</p>
-    <p style="margin-top: 0.4rem;">
-      Certified Italian translations by Paola Slajmer &bull;
-      <a href="https://drive.google.com/file/d/1m49JjpngZoGSifuUUWzrYidPBWAIEZtM/view?usp=drivesdk" target="_blank" rel="noopener">View Translator&rsquo;s Certification (Aug 2026)</a>
-    </p>
+    <p><strong>The Parrillo Story</strong> &bull; A family archive built from Ricigliano, Cook County, Illinois Department of Public Health, and National Archives records.</p>
   </footer>
 
   <!-- Slide-over Drawer -->
@@ -744,17 +744,17 @@
 
   <script>
     const PEOPLE = {
-      vincenzo_sr: {
-        id: 'vincenzo_sr',
+      tommaso_sr: {
+        id: 'tommaso_sr',
         gen: 'Generation 1 &bull; Roots in Ricigliano',
-        name: 'Vincenzo Parrilli',
+        name: 'Tommaso Parrilli',
         dates: 'Ricigliano, Campania, Italy',
-        place: 'Father of Tommaso',
-        story: 'Vincenzo Parrilli lived in Ricigliano, a hill town in the province of Salerno, Campania, where his son Tommaso was born in December 1891.',
+        place: 'Father of Vincenzo',
+        story: 'Tommaso Parrilli lived in Ricigliano, a hill town in the province of Salerno, Campania, Italy. He and Lucia Turturiello raised their family there, establishing the roots documented in our earliest vital records.',
         records: [
           {
-            title: "Tommaso's 1891 Birth Extract (Ricigliano)",
-            note: 'Lists Vincenzo Parrilli and Lucia Turturiello as parents.',
+            title: '1891 Birth Extract (Ricigliano)',
+            note: 'Official Italian multilingual extract naming Lucia Turturiello and Vincenzo Parrilli.',
             orig: 'https://drive.google.com/file/d/1UJDslHxfe7Xn6Wix7RsmQ94B3ZQb4ppK/view?usp=drivesdk'
           }
         ]
@@ -764,27 +764,48 @@
         gen: 'Generation 1 &bull; Roots in Ricigliano',
         name: 'Lucia Turturiello',
         dates: 'Ricigliano, Campania, Italy',
-        place: 'Mother of Tommaso',
+        place: 'Mother of Vincenzo',
         spouse: true,
-        story: 'Lucia Turturiello raised her family in Ricigliano, Italy, and is named on Tommaso’s official birth extract from 1891 as well as his 1957 Chicago death record.',
+        story: 'Lucia Turturiello lived in Ricigliano, Italy, and is named on the 1891 Ricigliano birth extract as well as the 1957 Chicago death record.',
         records: [
           {
-            title: "Tommaso's 1891 Birth Extract (Ricigliano)",
-            note: 'Names Lucia Turturiello as mother.',
+            title: '1891 Birth Extract (Ricigliano)',
+            note: 'Official Italian extract naming Lucia Turturiello as mother.',
             orig: 'https://drive.google.com/file/d/1UJDslHxfe7Xn6Wix7RsmQ94B3ZQb4ppK/view?usp=drivesdk'
           }
         ]
       },
-      tommaso: {
-        id: 'tommaso',
-        gen: 'Generation 2 &bull; The Crossing',
+      vincenzo_crossing: {
+        id: 'vincenzo_crossing',
+        gen: 'Generation 2 &bull; The Crossing to Chicago',
         name: 'Tommaso Parrilli',
         altName: 'Thomas Parrillo',
         akas: 'Also recorded as: Tomaso Parrilli, Tomasi Parrilli, Tom Parillo, Thomas Parrillo',
-        dates: 'Dec 27, 1891 – Jul 8, 1957',
-        place: 'Ricigliano, Italy → 2810 S. Wentworth, Chicago',
-        story: 'Born in Ricigliano on December 27, 1891, Tommaso sailed from Naples aboard the S.S. Taormina and arrived in Philadelphia on July 31, 1909 at just 17 years old. Settling in Chicago’s Near South Side, he married Maria Sabia in 1912, worked as a news dealer and later a custodian at the Terminal Building, and lived at 227 W. 24th Place and 2810 S. Wentworth Avenue. Though he filed two Declarations of Intention, he remained an Italian citizen his entire life—preserving the family’s Italian lineage.',
+        dates: 'Dec 27, 1891 &ndash; Jul 8, 1957',
+        place: 'Ricigliano, Italy &rarr; Philadelphia &rarr; Chicago',
+        citizenBadge: '🇮🇹 Remained Italian Citizen',
+        story: 'Born in Ricigliano on December 27, 1891, Tommaso sailed from Naples aboard the S.S. Taormina and arrived in Philadelphia on July 31, 1909 at age 17. Settling in Chicago, he married Maria Sabia in 1912, worked as a newsboy and later a custodian at the Terminal Building, and lived at 227 W. 24th Place and 2810 S. Wentworth Avenue. Though he filed two Declarations of Intention, he never naturalized, keeping the family Italian lineage unbroken.',
         records: [
+          {
+            title: 'Declaration of Intention (1917)',
+            note: 'First papers filed in Chicago on August 6, 1917.',
+            orig: 'https://drive.google.com/file/d/1wGhtkD2u7c2FI9Rf91P5-7B4bdpy0BEq/view?usp=drivesdk'
+          },
+          {
+            title: 'Declarations of Intent Record (1917 & 1928)',
+            note: 'Illinois Regional Archives Depository (IRAD) certified letter confirming both declarations.',
+            orig: 'https://drive.google.com/file/d/1GuCDnxFjzk2avusPj4mYSwJnC17_510e/view?usp=drivesdk'
+          },
+          {
+            title: 'WWI Draft Registration Card (June 5, 1917)',
+            note: 'Updated clear scan marking Tommaso as an alien citizen of Italy, born in Ricigliano.',
+            orig: 'https://drive.google.com/file/d/1HW54Zk_NSg3w3vybGwqBDQub6NL8BU0p/view?usp=drivesdk'
+          },
+          {
+            title: 'WWII Draft Registration Card (1942)',
+            note: 'Lists residence at 2810 Wentworth Ave, Chicago, and birthplace as Ricigliano, Italy.',
+            orig: 'https://drive.google.com/file/d/1RvOpPUg7uX97Vfaj6Gk58fNUqoao2bke/view?usp=drivesdk'
+          },
           {
             title: 'Birth Certificate (Ricigliano, 1891)',
             note: 'Official Italian multilingual extract (Modello A).',
@@ -803,18 +824,13 @@
           },
           {
             title: 'Marriage Application (Oct 3, 1912)',
-            note: 'Signed by Tommaso Parrilli, living at 277 W. 24th Pl.',
+            note: 'Signed at 277 W. 24th Pl., Chicago.',
             orig: 'https://drive.google.com/file/d/11pKubf-idjPc6FYoTjmkvDR6qcL6c24Y/view?usp=drivesdk',
             it: 'https://drive.google.com/file/d/1KcW7L0_RWl2v0Yn7FrPpQPXpLz6bO591/view?usp=drivesdk'
           },
           {
-            title: 'WWI Draft Card — Marked “Alien” (1917)',
-            note: 'Lists birth as Dec 27, 1891 in Ricigliano, occupation newsboy.',
-            orig: 'https://drive.google.com/file/d/1HW54Zk_NSg3w3vybGwqBDQub6NL8BU0p/view?usp=drivesdk'
-          },
-          {
             title: '1920 & 1940 U.S. Federal Censuses',
-            note: 'NARA certified records of the family in Chicago.',
+            note: 'NARA certified census records for the household in Chicago.',
             orig: 'https://drive.google.com/file/d/1dY_1wrWaS7aFIPUbvCAp7dzXNzKKtRy2/view?usp=drivesdk',
             itLabel: '1940 Census',
             it: 'https://drive.google.com/file/d/1VH2OhlGGGukEEuRL10NA_vuLcBj2cv1x/view?usp=drivesdk'
@@ -831,11 +847,8 @@
           { title: 'NARA Negative Search Letter', orig: 'https://drive.google.com/file/d/1DvgmhVHqXQp88Sw2cMKAJxKGV9bXfdSj/view?usp=drivesdk' },
           { title: 'Ricigliano Positivo/Negativo Letter (2026)', orig: 'https://drive.google.com/file/d/1NVB-ob_mq2611qCryaG96NET3e96rWtG/view?usp=drivesdk' },
           { title: 'Cook County Negative Search Letter', orig: 'https://drive.google.com/file/d/14MzUmxGRfyXspsKXGD6IMonpb68QvOd1/view?usp=drivesdk' },
-          { title: 'IRAD Declarations of Intent Letter (1917 & 1928)', orig: 'https://drive.google.com/file/d/1GuCDnxFjzk2avusPj4mYSwJnC17_510e/view?usp=drivesdk' },
-          { title: '1917 Declaration of Intention', orig: 'https://drive.google.com/file/d/1wGhtkD2u7c2FI9Rf91P5-7B4bdpy0BEq/view?usp=drivesdk' },
-          { title: '1942 WWII Registration Card', orig: 'https://drive.google.com/file/d/1RvOpPUg7uX97Vfaj6Gk58fNUqoao2bke/view?usp=drivesdk' },
           {
-            title: 'Cook County “No Parents” Marriage Letter',
+            title: 'Cook County "No Parents" Marriage Letter',
             orig: 'https://drive.google.com/file/d/1C9y4RdddjILg0Mp9fg80_eRFtg9LKkJR/view?usp=drivesdk',
             it: 'https://drive.google.com/file/d/1ZfKZjEBWKBIDf8EfKHwnna3AJKpVyT0R/view?usp=drivesdk'
           }
@@ -843,16 +856,16 @@
       },
       maria: {
         id: 'maria',
-        gen: 'Generation 2 &bull; The Crossing',
+        gen: 'Generation 2 &bull; The Crossing to Chicago',
         name: 'Maria Sabia',
-        dates: 'Ricigliano, Italy → Chicago, IL',
-        place: 'Married Tommaso on Nov 10, 1912',
+        dates: 'Ricigliano, Italy &rarr; Chicago, IL',
+        place: 'Married Nov 10, 1912',
         spouse: true,
-        story: 'Born in Ricigliano, Maria Sabia married Tommaso Parrilli in Chicago in November 1912. Together they made a home on W. 24th Place and later at 2810 S. Wentworth Avenue, raising their family at the heart of Chicago’s Italian-American community.',
+        story: 'Born in Ricigliano, Maria Sabia married in Chicago in November 1912. Together the couple made a home on W. 24th Place and later at 2810 S. Wentworth Avenue.',
         records: [
           {
             title: 'Marriage Certificate (Nov 10, 1912)',
-            note: 'Cook County marriage to Tommaso Parrilli.',
+            note: 'Cook County marriage record.',
             orig: 'https://drive.google.com/file/d/1Kp1nuAaqMOMpgXhfa-tNm5cDM8I6Zeod/view?usp=drivesdk',
             it: 'https://drive.google.com/file/d/1Ip1bNIz4Zy3K1us_6PqxWZlDTDJTZaSe/view?usp=drivesdk'
           },
@@ -870,9 +883,10 @@
         name: 'Vincenzo Rosario Parrilli',
         altName: 'James R. Parrillo',
         akas: 'Also recorded as: James Parrillo, James Vincent Parrillo, James R. Parrillo',
-        dates: 'Oct 3, 1915 – Mar 9, 1971',
+        dates: 'Oct 3, 1915 &ndash; Mar 9, 1971',
         place: '227 W. 24th Pl. & 2948 S. Emerald, Chicago',
-        story: 'Born on Chicago’s South Side on October 3, 1915, Vincenzo Rosario Parrilli grew up as part of the city’s vibrant first generation of Italian-Americans. Known in everyday life as James, he married Hazel Marie Phillips in 1941, worked in freight trucking and later for the Chicago Park District, and lived at 2948 S. Emerald Avenue.',
+        citizenBadge: '🇺🇸 U.S. Citizen (1915)',
+        story: 'Born on Chicago’s South Side on October 3, 1915, Vincenzo Rosario Parrilli became the first U.S. citizen in our direct line by birth. Known in everyday life as James, he married Hazel Marie Phillips in 1941, worked in freight trucking and later for the Chicago Park District, and lived at 2948 S. Emerald Avenue.',
         records: [
           {
             title: 'Birth Certificate (Oct 3, 1915)',
@@ -901,7 +915,7 @@
         ],
         archive: [
           {
-            title: 'Cook County “No Parents” Marriage Letter',
+            title: 'Cook County "No Parents" Marriage Letter',
             orig: 'https://drive.google.com/file/d/1gDfH6fIsc9TEVjK9quqgF_uIxcpVq1OE/view?usp=drivesdk',
             it: 'https://drive.google.com/file/d/1rnXInsDR2FoyytTR26f0InuoYt91Uvwu/view?usp=drivesdk'
           }
@@ -914,7 +928,8 @@
         dates: 'Sep 28, 1921',
         place: 'Chicago, Illinois',
         spouse: true,
-        story: 'Born and raised in Chicago, Hazel Marie Phillips married Vincenzo Rosario (James) Parrilli on May 3, 1941. The couple welcomed their son Thomas James Parrillo the following spring at St. Luke’s Hospital.',
+        citizenBadge: '🇺🇸 U.S. Citizen (1921)',
+        story: 'Born and raised in Chicago, Hazel Marie Phillips married Vincenzo Rosario (James) Parrilli on May 3, 1941. They welcomed their son Thomas James Parrillo the following spring at St. Luke’s Hospital.',
         records: [
           {
             title: 'Marriage Certificate (May 3, 1941)',
@@ -929,8 +944,9 @@
         gen: 'Generation 4 &bull; Chicago to Frankfort',
         name: 'Thomas James Parrillo',
         dates: 'Mar 12, 1942',
-        place: 'Chicago → Frankfort → Oakbrook Terrace',
-        story: 'Born at St. Luke’s Hospital in Chicago on March 12, 1942, Thomas James Parrillo married Dorothy Eugenia Siwinski in Chicago on May 10, 1964. They moved south to Frankfort, Illinois, where they raised their family.',
+        place: 'Chicago &rarr; Frankfort &rarr; Oakbrook Terrace',
+        citizenBadge: '🇺🇸 U.S. Citizen (1942)',
+        story: 'Born at St. Luke’s Hospital in Chicago on March 12, 1942, Thomas James Parrillo married Dorothy Eugenia Siwinski in Chicago on May 10, 1964. They raised their family in Chicago, Palos Township, and Frankfort, Illinois.',
         records: [
           {
             title: 'Birth Certificate (Mar 12, 1942)',
@@ -953,7 +969,7 @@
         ],
         archive: [
           {
-            title: 'Cook County “No Parents” Marriage Letter',
+            title: 'Cook County "No Parents" Marriage Letter',
             orig: 'https://drive.google.com/file/d/1Y3Z9Ju1FUWSpSSttwA2BF5y1oigexo7o/view?usp=drivesdk',
             it: 'https://drive.google.com/file/d/1sBqwhvNjI8IWRujC3FHQSidv64itc-bd/view?usp=drivesdk'
           }
@@ -964,9 +980,10 @@
         gen: 'Generation 4 &bull; Chicago to Frankfort',
         name: 'Dorothy Eugenia Siwinski',
         dates: 'Dec 7, 1943',
-        place: 'Chicago → Frankfort → Oakbrook Terrace',
+        place: 'Chicago &rarr; Frankfort &rarr; Oakbrook Terrace',
         spouse: true,
-        story: 'Born in Chicago, Dorothy Eugenia Siwinski married Thomas James Parrillo in May 1964 and made a home in Frankfort, Illinois.',
+        citizenBadge: '🇺🇸 U.S. Citizen (1943)',
+        story: 'Born in Chicago, Dorothy Eugenia Siwinski married Thomas James Parrillo in May 1964 and raised Linda, Sharon, Victoria, and Jake.',
         records: [
           {
             title: 'Marriage Certificate (May 10, 1964)',
@@ -976,14 +993,60 @@
           }
         ]
       },
+      linda: {
+        id: 'linda',
+        gen: 'Generation 5 &bull; The Next Generation',
+        name: 'Linda Jeanne Parrillo',
+        dates: 'Feb 15, 1965',
+        place: 'Chicago, Illinois',
+        citizenBadge: '🇺🇸 U.S. Citizen (1965)',
+        story: 'Born on February 15, 1965 at Holy Cross Hospital in Chicago, Illinois, Linda Jeanne Parrillo is the eldest child of Thomas James Parrillo and Dorothy Jean Siwinski.',
+        records: [
+          {
+            title: 'Birth Certificate (Feb 15, 1965)',
+            note: 'Holy Cross Hospital, Chicago. Residence: 1114 West 51st Street. State file 112-1965 6012804.'
+          }
+        ]
+      },
+      sharon: {
+        id: 'sharon',
+        gen: 'Generation 5 &bull; The Next Generation',
+        name: 'Sharon Jennifer Parrillo',
+        dates: 'Jan 10, 1969',
+        place: 'Chicago / Palos Twp, Illinois',
+        citizenBadge: '🇺🇸 U.S. Citizen (1969)',
+        story: 'Born on January 10, 1969 at Holy Cross Hospital in Chicago, Illinois, Sharon Jennifer Parrillo grew up with the family in Palos Township and Frankfort.',
+        records: [
+          {
+            title: 'Birth Certificate (Jan 10, 1969)',
+            note: 'Holy Cross Hospital, Chicago. Residence: 8842 West 89th Street, Palos Twp. State file 112-1969 6001506.'
+          }
+        ]
+      },
+      victoria: {
+        id: 'victoria',
+        gen: 'Generation 5 &bull; The Next Generation',
+        name: 'Victoria Joy Parrillo',
+        dates: 'Sep 19, 1976',
+        place: 'Evergreen Park / Frankfort, Illinois',
+        citizenBadge: '🇺🇸 U.S. Citizen (1976)',
+        story: 'Born on September 19, 1976 at Little Company of Mary Hospital in Evergreen Park, Illinois, Victoria Joy Parrillo grew up on Lincoln Lane in Frankfort.',
+        records: [
+          {
+            title: 'Birth Certificate (Sep 19, 1976)',
+            note: 'Little Company of Mary Hospital, Evergreen Park. Residence: 510 Lincoln Lane, Frankfort. State file 112-1976 0084318.'
+          }
+        ]
+      },
       jake: {
         id: 'jake',
         gen: 'Generation 5 &bull; Frankfort to Downers Grove',
         name: 'Thomas Jacobe Parrillo',
         altName: 'Jake Parrillo',
         dates: 'Apr 6, 1978',
-        place: 'Evergreen Park → Elmhurst → Downers Grove',
-        story: 'Raised in Frankfort, Illinois, Thomas Jacobe (“Jake”) Parrillo married Natalie Kristen Moran in Chicago on September 6, 2008. After starting their family in Elmhurst, they settled on Grand Avenue in Downers Grove, where Jake gathered the vital records and translations to preserve this story.',
+        place: 'Evergreen Park &rarr; Elmhurst &rarr; Downers Grove',
+        citizenBadge: '🇺🇸 U.S. Citizen (1978)',
+        story: 'Raised in Frankfort, Illinois, Thomas Jacobe ("Jake") Parrillo married Natalie Kristen Moran in Chicago on September 6, 2008. After starting their family in Elmhurst, they settled on Grand Avenue in Downers Grove, where Jake gathered these vital records and translations.',
         records: [
           {
             title: 'Birth Certificate (Apr 6, 1978)',
@@ -1010,8 +1073,9 @@
         gen: 'Generation 5 &bull; Frankfort to Downers Grove',
         name: 'Natalie Kristen Moran',
         dates: 'Jul 12, 1981',
-        place: 'Indiana → Naperville → Downers Grove',
+        place: 'Indiana &rarr; Naperville &rarr; Downers Grove',
         spouse: true,
+        citizenBadge: '🇺🇸 U.S. Citizen (1981)',
         story: 'Born in Indiana and raised in Naperville, Natalie Kristen Moran married Jake Parrillo in Chicago in September 2008. Together they raise Eloise, Sadie, and Frankie in Downers Grove, Illinois.',
         records: [
           {
@@ -1028,6 +1092,7 @@
         name: 'Eloise Natalie Parrillo',
         dates: 'Dec 18, 2009',
         place: 'Hinsdale / Downers Grove, IL',
+        citizenBadge: '🇺🇸 U.S. Citizen (2009)',
         story: 'Born on December 18, 2009, Eloise carries the Parrillo story into its sixth documented generation.',
         records: [
           {
@@ -1045,6 +1110,7 @@
         altName: 'Sadie Parrillo',
         dates: 'Jun 10, 2012',
         place: 'Hinsdale / Downers Grove, IL',
+        citizenBadge: '🇺🇸 U.S. Citizen (2012)',
         story: 'Born on June 10, 2012, Sadie is part of the sixth documented generation tracing straight back to Ricigliano, Italy.',
         records: [
           {
@@ -1062,6 +1128,7 @@
         altName: 'Frankie Parrillo',
         dates: 'Oct 21, 2014',
         place: 'Hinsdale / Downers Grove, IL',
+        citizenBadge: '🇺🇸 U.S. Citizen (2014)',
         story: 'Born on October 21, 2014, Frankie carries the Thomas name shared with his dad and great-great-grandfather.',
         records: [
           {
@@ -1075,49 +1142,49 @@
     };
 
     const GENERATIONS = [
-      { tag: '1800s • Ricigliano, Italy', ids: ['vincenzo_sr', 'lucia'], couple: true },
-      { tag: '1891–1957 • The Crossing to Chicago', ids: ['tommaso', 'maria'], couple: true },
-      { tag: '1915–1971 • First Generation in Chicago', ids: ['vincenzo_jr', 'hazel'], couple: true },
-      { tag: '1942–Present • Chicago to Frankfort', ids: ['tjp42', 'dorothy'], couple: true },
-      { tag: '1978–Present • Frankfort to Downers Grove', ids: ['jake', 'natalie'], couple: true },
-      { tag: '2009–Present • The Next Chapter', ids: ['eloise', 'sadie', 'frankie'], couple: false }
+      { tag: '1800s &bull; Ricigliano, Italy', ids: ['tommaso_sr', 'lucia'], couple: true },
+      { tag: '1891&ndash;1957 &bull; The Crossing to Chicago', ids: ['vincenzo_crossing', 'maria'], couple: true },
+      { tag: '1915&ndash;1971 &bull; First Generation in Chicago', ids: ['vincenzo_jr', 'hazel'], couple: true },
+      { tag: '1942&ndash;Present &bull; Chicago to Frankfort', ids: ['tjp42', 'dorothy'], couple: true },
+      { tag: '1965&ndash;Present &bull; Frankfort to Downers Grove', ids: ['linda', 'sharon', 'victoria', 'jake', 'natalie'], couple: false },
+      { tag: '2009&ndash;Present &bull; The Next Chapter', ids: ['eloise', 'sadie', 'frankie'], couple: false }
     ];
 
     const CHAPTERS = [
       {
-        label: 'Chapter 1 of 5 • Ricigliano, 1891',
-        text: 'Our story begins in Ricigliano, a hillside town in Campania, Italy, where Vincenzo Parrilli and Lucia Turturiello welcomed their son Tommaso on December 27, 1891.',
-        highlight: ['vincenzo_sr', 'lucia'],
+        label: 'Chapter 1 of 5 &bull; Ricigliano, 1891',
+        text: 'Our story begins in Ricigliano, a hillside town in Campania, Italy, with Tommaso Parrilli and Lucia Turturiello.',
+        highlight: ['tommaso_sr', 'lucia'],
         stop: 0,
-        progress: 900
+        fillWidth: '0%'
       },
       {
-        label: 'Chapter 2 of 5 • The 1909 Crossing',
-        text: 'At 17, Tommaso boarded the S.S. Taormina in Naples and arrived in Philadelphia on July 31, 1909. Three years later in Chicago, he married Maria Sabia from Ricigliano.',
-        highlight: ['tommaso', 'maria'],
+        label: 'Chapter 2 of 5 &bull; The 1909 Crossing',
+        text: 'In July 1909, Tommaso sailed from Naples aboard the S.S. Taormina, landed in Philadelphia, and settled in Chicago, marrying Maria Sabia in 1912.',
+        highlight: ['vincenzo_crossing', 'maria'],
         stop: 1,
-        progress: 675
+        fillWidth: '20%'
       },
       {
-        label: 'Chapter 3 of 5 • South Side Roots',
-        text: 'Their son Vincenzo Rosario Parrilli was born on W. 24th Place in 1915. Known as James, he married Hazel Marie Phillips in 1941 and worked for the Chicago Park District.',
+        label: 'Chapter 3 of 5 &bull; South Side Roots',
+        text: 'Born on W. 24th Place in 1915, Vincenzo Rosario Parrilli became the first U.S. citizen in our direct line. Known as James, he married Hazel Marie Phillips in 1941.',
         highlight: ['vincenzo_jr', 'hazel'],
         stop: 2,
-        progress: 450
+        fillWidth: '40%'
       },
       {
-        label: 'Chapter 4 of 5 • Chicago to Frankfort',
-        text: 'Thomas James Parrillo was born in 1942, married Dorothy Eugenia Siwinski in 1964, and moved south to Frankfort, Illinois—where Jake was born in 1978.',
+        label: 'Chapter 4 of 5 &bull; Chicago to Frankfort',
+        text: 'Thomas James Parrillo was born in 1942 and married Dorothy Eugenia Siwinski in 1964, raising Linda, Sharon, Victoria, and Jake.',
         highlight: ['tjp42', 'dorothy'],
         stop: 3,
-        progress: 225
+        fillWidth: '60%'
       },
       {
-        label: 'Chapter 5 of 5 • Grand Avenue, Downers Grove',
-        text: 'Jake and Natalie married in 2008 and settled in Downers Grove, raising Eloise, Sadie, and Frankie—the sixth generation of this story.',
-        highlight: ['jake', 'natalie', 'eloise', 'sadie', 'frankie'],
+        label: 'Chapter 5 of 5 &bull; Grand Avenue, Downers Grove',
+        text: 'Jake and Natalie married in 2008 and settled in Downers Grove, raising Eloise, Sadie, and Frankie in the sixth documented generation.',
+        highlight: ['linda', 'sharon', 'victoria', 'jake', 'natalie', 'eloise', 'sadie', 'frankie'],
         stop: 4,
-        progress: 0
+        fillWidth: '80%'
       }
     ];
 
@@ -1126,14 +1193,14 @@
       let html = '';
 
       GENERATIONS.forEach((gen, gIdx) => {
-        const delayBase = gIdx * 0.25;
+        const delayBase = gIdx * 0.2;
         html += `<section class="generation">`;
         html += `<div class="gen-tag">${gen.tag}</div>`;
         html += `<div class="gen-row">`;
 
         gen.ids.forEach((id, idx) => {
           const p = PEOPLE[id];
-          const delay = (delayBase + idx * 0.08).toFixed(2);
+          const delay = (delayBase + idx * 0.06).toFixed(2);
           const altMarkup = p.altName
             ? `<div class="name-swap has-alt"><span class="name-primary">${p.name}</span><span class="name-alt">${p.altName}</span></div>`
             : `<div class="name-swap"><span class="name-primary">${p.name}</span></div>`;
@@ -1143,6 +1210,7 @@
               ${altMarkup}
               <div class="card-dates">${p.dates}</div>
               <div class="card-place">${p.place}</div>
+              ${p.citizenBadge ? `<div class="citizen-badge">${p.citizenBadge}</div>` : ''}
               <div class="card-footer">
                 <span>${p.records.length} record${p.records.length > 1 ? 's' : ''} &rarr;</span>
                 ${p.altName ? `<span class="alt-hint">hover for name</span>` : ''}
@@ -1153,26 +1221,36 @@
           if (gen.couple && idx === 0) {
             html += `<div class="couple-ampersand">&amp;</div>`;
           }
+          if (id === 'jake') {
+            html += `<div class="couple-ampersand">&amp;</div>`;
+          }
         });
 
         html += `</div></section>`;
 
         if (gIdx < GENERATIONS.length - 1) {
-          const lineDelay = (delayBase + 0.18).toFixed(2);
-          if (gIdx === GENERATIONS.length - 2) {
-            // Fan out to the 3 kids
+          const lineDelay = (delayBase + 0.14).toFixed(2);
+          if (gIdx === 3) {
             html += `
               <div class="connector">
-                <svg viewBox="0 0 560 52" preserveAspectRatio="none">
-                  <path class="draw-line" style="animation-delay:${lineDelay}s" d="M 280 0 L 280 24 M 90 24 L 470 24 M 90 24 L 90 52 M 280 24 L 280 52 M 470 24 L 470 52" />
+                <svg viewBox="0 0 640 46" preserveAspectRatio="none">
+                  <path class="draw-line" style="animation-delay:${lineDelay}s" d="M 320 0 L 320 22 M 80 22 L 560 22 M 80 22 L 80 46 M 240 22 L 240 46 M 400 22 L 400 46 M 560 22 L 560 46" />
+                </svg>
+              </div>
+            `;
+          } else if (gIdx === 4) {
+            html += `
+              <div class="connector">
+                <svg viewBox="0 0 560 46" preserveAspectRatio="none">
+                  <path class="draw-line" style="animation-delay:${lineDelay}s" d="M 280 0 L 280 22 M 90 22 L 470 22 M 90 22 L 90 46 M 280 22 L 280 46 M 470 22 L 470 46" />
                 </svg>
               </div>
             `;
           } else {
             html += `
               <div class="connector">
-                <svg viewBox="0 0 120 52" preserveAspectRatio="none">
-                  <path class="draw-line" style="animation-delay:${lineDelay}s" d="M 60 0 L 60 52" />
+                <svg viewBox="0 0 120 46" preserveAspectRatio="none">
+                  <path class="draw-line" style="animation-delay:${lineDelay}s" d="M 60 0 L 60 46" />
                 </svg>
               </div>
             `;
@@ -1189,7 +1267,7 @@
 
       document.getElementById('drawerGen').innerHTML = p.gen;
       document.getElementById('drawerName').textContent = p.name;
-      document.getElementById('drawerMeta').textContent = `${p.dates} • ${p.place}`;
+      document.getElementById('drawerMeta').innerHTML = `${p.dates} &bull; ${p.place}`;
 
       let body = '';
       if (p.akas) {
@@ -1205,7 +1283,7 @@
             <div class="record-title">${r.title}</div>
             ${r.note ? `<div class="record-note">${r.note}</div>` : ''}
             <div class="record-links">
-              <a class="doc-btn orig" href="${r.orig}" target="_blank" rel="noopener">Original PDF</a>
+              ${r.orig ? `<a class="doc-btn orig" href="${r.orig}" target="_blank" rel="noopener">Original PDF</a>` : ''}
               ${r.it ? `<a class="doc-btn it" href="${r.it}" target="_blank" rel="noopener">${r.itLabel || 'Italian Translation'}</a>` : ''}
             </div>
           </div>
@@ -1251,18 +1329,16 @@
       if (!ch) return;
 
       document.getElementById('tourBar').classList.add('active');
-      document.getElementById('tourChapter').textContent = ch.label;
+      document.getElementById('tourChapter').innerHTML = ch.label;
       document.getElementById('tourText').textContent = ch.text;
       document.getElementById('tourPrev').disabled = idx === 0;
-      document.getElementById('tourNext').textContent = idx === CHAPTERS.length - 1 ? 'Finish' : 'Next →';
+      document.getElementById('tourNext').textContent = idx === CHAPTERS.length - 1 ? 'Finish' : 'Next &rarr;';
 
-      // Update route map
-      document.getElementById('routeProgress').style.strokeDashoffset = ch.progress;
-      document.querySelectorAll('.stop-dot').forEach(dot => {
-        dot.classList.toggle('active', Number(dot.dataset.stop) === ch.stop);
+      document.getElementById('journeyFill').style.width = ch.fillWidth;
+      document.querySelectorAll('.journey-stop').forEach(stop => {
+        stop.classList.toggle('active', Number(stop.dataset.stop) === ch.stop);
       });
 
-      // Highlight cards
       document.querySelectorAll('.person-card').forEach(card => {
         const isHit = ch.highlight.includes(card.dataset.id);
         card.classList.toggle('highlighted', isHit);
