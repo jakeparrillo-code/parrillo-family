@@ -222,6 +222,16 @@
       color: var(--ink);
       line-height: 1.6;
       box-shadow: 0 4px 16px rgba(30, 58, 47, 0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .lineage-banner-copy {
+      flex: 1;
+      min-width: 240px;
     }
 
     .lineage-banner strong {
@@ -235,6 +245,29 @@
       font-weight: 600;
       color: var(--terracotta);
       letter-spacing: 0.04em;
+    }
+
+    .js-help-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--bg-soft);
+      color: var(--forest);
+      border: 1px solid var(--border);
+      padding: 0.48rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .js-help-btn:hover {
+      background: var(--terracotta-soft);
+      border-color: var(--terracotta);
+      color: #8f3f23;
+      transform: translateY(-1px);
     }
 
     /* Main Tree Stage */
@@ -387,14 +420,21 @@
       background: var(--bg);
       border: 1px solid var(--border);
       color: var(--forest);
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       font-weight: 600;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      padding: 0.16rem 0.6rem;
+      padding: 0.18rem 0.65rem;
       border-radius: 999px;
       white-space: nowrap;
       z-index: 2;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .connector-label:hover {
+      background: var(--terracotta-soft);
+      border-color: var(--terracotta);
     }
 
     @keyframes drawLine {
@@ -737,6 +777,84 @@
     }
     .doc-btn.it:hover { background: var(--terracotta-soft); }
 
+    /* What is Jure Sanguinis Modal */
+    .js-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 34, 28, 0.5);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 70;
+    }
+
+    .js-modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .js-modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--forest);
+      border-radius: 16px;
+      max-width: 520px;
+      width: 100%;
+      padding: 1.65rem 1.7rem 1.5rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+      position: relative;
+      transform: translateY(10px);
+      transition: transform 0.25s ease;
+    }
+
+    .js-modal-backdrop.open .js-modal {
+      transform: translateY(0);
+    }
+
+    .js-modal h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.5rem;
+      color: var(--forest);
+      margin-bottom: 0.7rem;
+    }
+
+    .js-modal p {
+      font-size: 0.92rem;
+      color: var(--ink);
+      margin-bottom: 0.85rem;
+      line-height: 1.6;
+    }
+
+    .js-modal ul {
+      margin: 0.4rem 0 1rem 1.2rem;
+      font-size: 0.9rem;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .js-modal li {
+      margin-bottom: 0.45rem;
+    }
+
+    .js-modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--bg-soft);
+      color: var(--forest);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
     /* Story Tour Bar */
     .tour-bar {
       position: fixed;
@@ -877,9 +995,12 @@
 
   <main>
     <div class="lineage-banner">
-      <strong>The Unbroken <em>Jure Sanguinis</em> Line:</strong> Because Tommaso never naturalized as a U.S. citizen, Italian citizenship passed quietly by blood from generation to generation. Under Italy&rsquo;s principle of <em>jure sanguinis</em>, it remained unrecognized (<em>non riconosciuta</em>) in Vincenzo and Thomas James until Jake and his three children applied together at the Chicago Consulate in September 2026, grandfathered under the old rules.
-      <br />
-      <span class="lineage-chain">GGF (Tommaso) &rarr; GF (Vincenzo) &rarr; F (Thomas) &rarr; Jake &amp; Kids (Applied Sept 2026)</span>
+      <div class="lineage-banner-copy">
+        <strong>The Unbroken <em>Jure Sanguinis</em> Line:</strong> Because Tommaso never naturalized as a U.S. citizen, Italian citizenship passed quietly by blood from generation to generation. Under Italy&rsquo;s principle of <em>jure sanguinis</em>, it remained unrecognized (<em>non riconosciuta</em>) in Vincenzo and Thomas James until Jake and his three children applied together at the Chicago Consulate in September 2026, grandfathered under the old rules.
+        <br />
+        <span class="lineage-chain">GGF (Tommaso) &rarr; GF (Vincenzo) &rarr; F (Thomas) &rarr; Jake &amp; Kids (Applied Sept 2026)</span>
+      </div>
+      <button class="js-help-btn" id="openJsModalBtn">? What is <em>jure sanguinis</em>?</button>
     </div>
 
     <p class="tree-hint">Click any family member to read their story and open historical records. Hover over Tommaso or Vincenzo to see how the family name evolved.</p>
@@ -889,6 +1010,21 @@
   <footer>
     <p><strong>The Parrillo Story</strong> &bull; A family archive built from Ricigliano, Cook County, Illinois Department of Public Health, and National Archives records.</p>
   </footer>
+
+  <!-- What is Jure Sanguinis Modal -->
+  <div class="js-modal-backdrop" id="jsModalBackdrop" aria-hidden="true">
+    <div class="js-modal" role="dialog" aria-labelledby="jsModalTitle">
+      <button class="js-modal-close" id="closeJsModalBtn" aria-label="Close">&times;</button>
+      <h3 id="jsModalTitle">What is <em>Jure Sanguinis</em>?</h3>
+      <p><em>Jure sanguinis</em> is Latin for <strong>&ldquo;right of blood.&rdquo;</strong> Unlike the United States, where citizenship is granted by being born on U.S. soil, Italian citizenship passes from parent to child at birth regardless of where the child is born.</p>
+      <ul>
+        <li><strong>The unbroken chain:</strong> Because Tommaso Parrilli never naturalized as a U.S. citizen, he remained an Italian citizen when his son Vincenzo was born in Chicago in 1915.</li>
+        <li><strong>Unrecognized (<em>non riconosciuta</em>):</strong> Even though Vincenzo and Thomas James were born U.S. citizens and never registered with Italy, that Italian citizenship passed quietly to the next generation.</li>
+        <li><strong>Grandfathered under the old rules:</strong> Because Jake booked his Chicago Consulate appointment before Italy changed its rules, he and his three children were able to apply together in September 2026 to have that citizenship officially recognized.</li>
+      </ul>
+      <p style="margin-bottom:0; font-size:0.84rem; color:#5c635f;">In short: this isn&rsquo;t applying to become Italian from scratch. It&rsquo;s documenting a citizenship that traveled with the family from Ricigliano all the way to Downers Grove.</p>
+    </div>
+  </div>
 
   <!-- Slide-over Drawer -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
@@ -927,7 +1063,7 @@
         dates: 'Dec 27, 1891 &ndash; Jul 8, 1957',
         place: 'Ricigliano, Italy &rarr; Philadelphia &rarr; Chicago',
         citizenBadge: '🇮🇹 Italian Citizen (Never Naturalized)',
-        jsNote: 'Unbroken link begins here',
+        jsNote: 'Italian citizenship passed from here',
         story: 'Born in Ricigliano, Italy on December 27, 1891 to Vincenzo Parrilli and Lucia Turturiello, Tommaso sailed from Naples aboard the S.S. Taormina and arrived in Philadelphia on July 31, 1909 at age 17. Settling in Chicago, he married Maria Sabia in 1912, worked as a newsboy and later a custodian at the Terminal Building, and lived at 227 W. 24th Place, 2260 S. Wentworth Avenue, and 2810 S. Wentworth Avenue. Though he filed two Declarations of Intention, he never naturalized, keeping the family Italian lineage unbroken.',
         records: [
           {
@@ -1331,37 +1467,44 @@
     };
 
     const GENERATIONS = [
-      { tag: 'GGF &bull; 1889&ndash;1968 &bull; The Crossing from Ricigliano', ids: ['tommaso', 'maria'], couple: true, linkLabel: 'Unbroken link passed at birth' },
-      { tag: 'GF &bull; 1915&ndash;1971 &bull; First Generation in Chicago', ids: ['vincenzo_jr', 'hazel'], couple: true, linkLabel: 'Unrecognized citizenship passed' },
-      { tag: 'F &bull; 1942&ndash;Present &bull; Chicago to Frankfort', ids: ['tjp42', 'dorothy'], couple: true, linkLabel: 'Unrecognized citizenship passed' },
+      { tag: 'GGF &bull; 1889&ndash;1968 &bull; The Crossing from Ricigliano', ids: ['tommaso', 'maria'], couple: true, linkLabel: 'Italian citizenship passed at birth' },
+      { tag: 'GF &bull; 1915&ndash;1971 &bull; First Generation in Chicago', ids: ['vincenzo_jr', 'hazel'], couple: true, linkLabel: 'Unrecognized Italian citizenship passed' },
+      { tag: 'F &bull; 1942&ndash;Present &bull; Chicago to Frankfort', ids: ['tjp42', 'dorothy'], couple: true, linkLabel: 'Unrecognized Italian citizenship passed' },
       { tag: 'Me &bull; 1965&ndash;Present &bull; Frankfort to Downers Grove', ids: ['jake', 'natalie'], couple: true, siblings: ['linda', 'sharon', 'victoria'], linkLabel: 'Applied Sept 2026 (Old Rules)' },
       { tag: '2009&ndash;Present &bull; The Next Chapter', ids: ['eloise', 'sadie', 'frankie'], couple: false }
     ];
 
     const CHAPTERS = [
       {
-        label: 'Chapter 1 of 4 &bull; Ricigliano to Philadelphia',
-        text: 'Born in Ricigliano, Italy in 1891, Tommaso Parrilli sailed from Naples aboard the S.S. Taormina in July 1909, landed in Philadelphia, and married Maria Sabia in Chicago in 1912. He never naturalized.',
+        label: 'Chapter 1 of 5 &bull; What is Jure Sanguinis?',
+        text: 'Jure sanguinis means "right of blood." Under Italian law, citizenship passes from parent to child at birth regardless of where the child is born. As long as the chain is never broken by naturalization, that right travels down each generation.',
+        highlight: ['tommaso', 'vincenzo_jr', 'tjp42', 'jake', 'eloise', 'sadie', 'frankie'],
+        stop: 0,
+        fillWidth: '0%'
+      },
+      {
+        label: 'Chapter 2 of 5 &bull; Ricigliano to Philadelphia',
+        text: 'Born in Ricigliano, Italy in 1891, Tommaso Parrilli sailed from Naples aboard the S.S. Taormina in July 1909, landed in Philadelphia, and married Maria Sabia in Chicago in 1912. He never naturalized as a U.S. citizen.',
         highlight: ['tommaso', 'maria'],
         stop: 1,
         fillWidth: '20%'
       },
       {
-        label: 'Chapter 2 of 4 &bull; Unbroken Line in Chicago',
+        label: 'Chapter 3 of 5 &bull; Unbroken Line in Chicago',
         text: 'Born on W. 24th Place in 1915 to an Italian citizen, Vincenzo Rosario Parrilli kept the jure sanguinis link unbroken. Known as James, he married Hazel Marie Phillips in 1941.',
         highlight: ['vincenzo_jr', 'hazel'],
         stop: 2,
         fillWidth: '40%'
       },
       {
-        label: 'Chapter 3 of 4 &bull; Chicago to Frankfort',
+        label: 'Chapter 4 of 5 &bull; Chicago to Frankfort',
         text: 'Thomas James Parrillo was born in 1942 with unrecognized Italian citizenship passed from his father, and married Dorothy Eugenia Siwinski in 1964.',
         highlight: ['tjp42', 'dorothy'],
         stop: 3,
         fillWidth: '60%'
       },
       {
-        label: 'Chapter 4 of 4 &bull; Grand Avenue, Downers Grove',
+        label: 'Chapter 5 of 5 &bull; Grand Avenue, Downers Grove',
         text: 'After nearly 10 years in Elmhurst, Jake and Natalie moved to Downers Grove. In September 2026, Jake and their three children applied for recognition of Italian citizenship at the Chicago Consulate, grandfathered under the old rules.',
         highlight: ['jake', 'natalie', 'eloise', 'sadie', 'frankie'],
         stop: 4,
@@ -1446,7 +1589,7 @@
                 <svg viewBox="0 0 560 58" preserveAspectRatio="none">
                   <path class="draw-line" style="animation-delay:${lineDelay}s" d="M 280 0 L 280 28 M 90 28 L 470 28 M 90 28 L 90 58 M 280 28 L 280 58 M 470 28 L 470 58" />
                 </svg>
-                ${gen.linkLabel ? `<span class="connector-label">${gen.linkLabel}</span>` : ''}
+                ${gen.linkLabel ? `<button class="connector-label" onclick="openJsModal()">${gen.linkLabel}</button>` : ''}
               </div>
             `;
           } else {
@@ -1455,7 +1598,7 @@
                 <svg viewBox="0 0 120 58" preserveAspectRatio="none">
                   <path class="draw-line" style="animation-delay:${lineDelay}s" d="M 60 0 L 60 58" />
                 </svg>
-                ${gen.linkLabel ? `<span class="connector-label">${gen.linkLabel}</span>` : ''}
+                ${gen.linkLabel ? `<button class="connector-label" onclick="openJsModal()">${gen.linkLabel}</button>` : ''}
               </div>
             `;
           }
@@ -1527,6 +1670,17 @@
       document.getElementById('drawer').setAttribute('aria-hidden', 'true');
     }
 
+    // Jure Sanguinis Modal Logic
+    function openJsModal() {
+      document.getElementById('jsModalBackdrop').classList.add('open');
+      document.getElementById('jsModalBackdrop').setAttribute('aria-hidden', 'false');
+    }
+
+    function closeJsModal() {
+      document.getElementById('jsModalBackdrop').classList.remove('open');
+      document.getElementById('jsModalBackdrop').setAttribute('aria-hidden', 'true');
+    }
+
     // Story Tour Logic
     let currentChapter = -1;
 
@@ -1575,9 +1729,15 @@
     document.getElementById('tourExit').addEventListener('click', exitTour);
     document.getElementById('drawerClose').addEventListener('click', closeDrawer);
     document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+    document.getElementById('openJsModalBtn').addEventListener('click', openJsModal);
+    document.getElementById('closeJsModalBtn').addEventListener('click', closeJsModal);
+    document.getElementById('jsModalBackdrop').addEventListener('click', e => {
+      if (e.target.id === 'jsModalBackdrop') closeJsModal();
+    });
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
         closeDrawer();
+        closeJsModal();
         exitTour();
       }
     });
