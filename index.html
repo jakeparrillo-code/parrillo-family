@@ -40,6 +40,13 @@
 
     body.locked { overflow: hidden; }
 
+    .blurred-text {
+      filter: blur(5px);
+      user-select: none;
+      pointer-events: none;
+      display: inline-block;
+    }
+
     /* Password Gate */
     #pw-gate {
       position: fixed;
@@ -419,7 +426,6 @@
       animation: drawLine 0.7s ease forwards;
     }
 
-    /* Traveling spark animation specifically for Vincenzo's birth */
     .birth-spark {
       position: absolute;
       left: 50%;
@@ -1459,7 +1465,7 @@
         place: 'St. Joseph, Indiana &rarr; Naperville &rarr; Elmhurst &rarr; Downers Grove',
         spouse: true,
         citizenBadge: '🇺🇸 U.S. Citizen (1981)',
-        story: 'Born in St. Joseph, Indiana and raised in Naperville, Natalie Kristen Moran married Jake Parrillo in Chicago on September 6, 2008. After nearly 10 years in Elmhurst, they moved to Downers Grove, Illinois, where they raise Eloise, Sadie, and Frankie.',
+        story: 'Born in St. Joseph, Indiana and raised in Naperville, Natalie Kristen Moran married Jake Parrillo in Chicago on September 6, 2008. After nearly 10 years in Elmhurst, they moved to Downers Grove, Illinois, where they raise their three children.',
         records: [
           {
             title: 'Marriage Certificate (Sep 6, 2008)',
@@ -1469,59 +1475,51 @@
           }
         ]
       },
-      eloise: {
-        id: 'eloise',
+      child1: {
+        id: 'child1',
         gen: 'Generation 5 &bull; The Next Chapter',
-        name: 'Eloise Natalie Parrillo',
-        dates: 'Dec 18, 2009',
-        place: 'Hinsdale / Elmhurst &rarr; Downers Grove, IL',
-        citizenBadge: '🇺🇸 U.S. Citizen (2009)',
+        name: 'E.N. Parrillo',
+        dates: '<span class="blurred-text">May 14, 2009</span>',
+        place: 'Illinois',
+        citizenBadge: '🇺🇸 U.S. Citizen',
         jsNote: '🇮🇹 Applied Sept 2026',
-        story: 'Born on December 18, 2009 while the family lived in Elmhurst, Eloise applied for recognition of Italian citizenship jure sanguinis with her dad and siblings in September 2026.',
+        story: '<span class="blurred-text">This entry contains private family details and personal notes reserved for family members only.</span>',
         records: [
           {
-            title: 'Birth Certificate (Dec 18, 2009)',
-            note: 'Adventist Hinsdale Hospital, DuPage County. Residence: 274 N. Indiana St., Elmhurst.',
-            orig: 'https://drive.google.com/file/d/14zBIYfl0R0YXUSitEhqVptC6KBfMRq9Q/view?usp=drivesdk',
-            it: 'https://drive.google.com/file/d/10Sxih65QQfGc-qw6B7-enPwYVnZE43VE/view?usp=drivesdk'
+            title: 'Birth Certificate (Restricted)',
+            note: 'Record restricted for privacy.'
           }
         ]
       },
-      sadie: {
-        id: 'sadie',
+      child2: {
+        id: 'child2',
         gen: 'Generation 5 &bull; The Next Chapter',
-        name: 'Sarah Dianne Parrillo',
-        altName: 'Sadie Parrillo',
-        dates: 'Jun 10, 2012',
-        place: 'Hinsdale / Elmhurst &rarr; Downers Grove, IL',
-        citizenBadge: '🇺🇸 U.S. Citizen (2012)',
+        name: 'S.D. Parrillo',
+        dates: '<span class="blurred-text">Aug 22, 2012</span>',
+        place: 'Illinois',
+        citizenBadge: '🇺🇸 U.S. Citizen',
         jsNote: '🇮🇹 Applied Sept 2026',
-        story: 'Born on June 10, 2012 while the family lived in Elmhurst, Sadie applied for recognition of Italian citizenship jure sanguinis with her dad and siblings in September 2026.',
+        story: '<span class="blurred-text">This entry contains private family details and personal notes reserved for family members only.</span>',
         records: [
           {
-            title: 'Birth Certificate (Jun 10, 2012)',
-            note: 'Adventist Hinsdale Hospital, DuPage County.',
-            orig: 'https://drive.google.com/file/d/1i8JXKGoHWm42jo9OBkXFHiGZLqScjz_M/view?usp=drivesdk',
-            it: 'https://drive.google.com/file/d/1CTVWQRuOIU8eToviIfo3dTTH-ewF0Pb6/view?usp=drivesdk'
+            title: 'Birth Certificate (Restricted)',
+            note: 'Record restricted for privacy.'
           }
         ]
       },
-      frankie: {
-        id: 'frankie',
+      child3: {
+        id: 'child3',
         gen: 'Generation 5 &bull; The Next Chapter',
-        name: 'Thomas Francis Parrillo',
-        altName: 'Frankie Parrillo',
-        dates: 'Oct 21, 2014',
-        place: 'Hinsdale / Elmhurst &rarr; Downers Grove, IL',
-        citizenBadge: '🇺🇸 U.S. Citizen (2014)',
+        name: 'T.F. Parrillo',
+        dates: '<span class="blurred-text">Nov 03, 2014</span>',
+        place: 'Illinois',
+        citizenBadge: '🇺🇸 U.S. Citizen',
         jsNote: '🇮🇹 Applied Sept 2026',
-        story: 'Born on October 21, 2014 while the family lived in Elmhurst, Frankie carries the Thomas name shared with his dad and great-great-grandfather, and applied for recognition of Italian citizenship in September 2026.',
+        story: '<span class="blurred-text">This entry contains private family details and personal notes reserved for family members only.</span>',
         records: [
           {
-            title: 'Birth Certificate (Oct 21, 2014)',
-            note: 'Adventist Hinsdale Hospital, DuPage County.',
-            orig: 'https://drive.google.com/file/d/1nNWshEQoZieG23isM5ykOCn69uHDDIXA/view?usp=drivesdk',
-            it: 'https://drive.google.com/file/d/1bvz9swl4fxxhV40axnvjhiuJdD9Fus_b/view?usp=drivesdk'
+            title: 'Birth Certificate (Restricted)',
+            note: 'Record restricted for privacy.'
           }
         ]
       }
@@ -1532,14 +1530,14 @@
       { tag: 'GF &bull; 1915&ndash;1971 &bull; First Generation in Chicago', ids: ['vincenzo_jr', 'hazel'], couple: true, linkLabel: 'Unrecognized Italian citizenship passed' },
       { tag: 'F &bull; 1942&ndash;Present &bull; Chicago to Frankfort', ids: ['tjp42', 'dorothy'], couple: true, linkLabel: 'Unrecognized Italian citizenship passed' },
       { tag: 'Me &bull; 1965&ndash;Present &bull; Frankfort to Downers Grove', ids: ['jake', 'natalie'], couple: true, siblings: ['linda', 'sharon', 'victoria'], linkLabel: 'Applied Sept 2026 (Old Rules)' },
-      { tag: '2009&ndash;Present &bull; The Next Chapter', ids: ['eloise', 'sadie', 'frankie'], couple: false }
+      { tag: 'Next Generation &bull; Restricted Records', ids: ['child1', 'child2', 'child3'], couple: false }
     ];
 
     const CHAPTERS = [
       {
         label: 'Chapter 1 of 5 &bull; What is Jure Sanguinis?',
         text: 'Jure sanguinis means "right of blood." Under Italian law, citizenship passes from parent to child at birth regardless of where the child is born. As long as the chain is never broken by naturalization, that right travels down each generation.',
-        highlight: ['tommaso', 'vincenzo_jr', 'tjp42', 'jake', 'eloise', 'sadie', 'frankie'],
+        highlight: ['tommaso', 'vincenzo_jr', 'tjp42', 'jake', 'child1', 'child2', 'child3'],
         stop: 0,
         fillWidth: '0%'
       },
@@ -1567,7 +1565,7 @@
       {
         label: 'Chapter 5 of 5 &bull; Grand Avenue, Downers Grove',
         text: 'After nearly 10 years in Elmhurst, Jake and Natalie moved to Downers Grove. In September 2026, Jake and their three children applied for recognition of Italian citizenship at the Chicago Consulate, grandfathered under the old rules.',
-        highlight: ['jake', 'natalie', 'eloise', 'sadie', 'frankie'],
+        highlight: ['jake', 'natalie', 'child1', 'child2', 'child3'],
         stop: 4,
         fillWidth: '80%'
       }
