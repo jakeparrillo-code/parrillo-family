@@ -833,4 +833,1013 @@
     .doc-btn.orig:hover { background: var(--forest-light); }
 
     .doc-btn.it {
-      back
+      background: var(--bg-card);
+      color: var(--terracotta);
+      border: 1px solid var(--terracotta);
+    }
+    .doc-btn.it:hover { background: var(--terracotta-soft); }
+
+    /* What is Jure Sanguinis Modal */
+    .js-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 34, 28, 0.5);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 70;
+    }
+
+    .js-modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .js-modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--forest);
+      border-radius: 16px;
+      max-width: 520px;
+      width: 100%;
+      padding: 1.65rem 1.7rem 1.5rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+      position: relative;
+      transform: translateY(10px);
+      transition: transform 0.25s ease;
+    }
+
+    .js-modal-backdrop.open .js-modal {
+      transform: translateY(0);
+    }
+
+    .js-modal h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.5rem;
+      color: var(--forest);
+      margin-bottom: 0.7rem;
+    }
+
+    .js-modal p {
+      font-size: 0.92rem;
+      color: var(--ink);
+      margin-bottom: 0.85rem;
+      line-height: 1.6;
+    }
+
+    .js-modal ul {
+      margin: 0.4rem 0 1rem 1.2rem;
+      font-size: 0.9rem;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .js-modal li {
+      margin-bottom: 0.45rem;
+    }
+
+    .js-modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--bg-soft);
+      color: var(--forest);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* Story Tour Bar */
+    .tour-bar {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(140%);
+      width: min(680px, calc(100vw - 2rem));
+      background: var(--forest);
+      color: #faf6f0;
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 1.1rem 1.35rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+      z-index: 60;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tour-bar.active { transform: translateX(-50%) translateY(0); }
+
+    .tour-chapter {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #dfc3a0;
+      margin-bottom: 0.25rem;
+      font-weight: 600;
+    }
+
+    .tour-text {
+      font-size: 0.92rem;
+      line-height: 1.5;
+      margin-bottom: 0.85rem;
+    }
+
+    .tour-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .tour-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #faf6f0;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tour-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.22); }
+    .tour-btn:disabled { opacity: 0.4; cursor: default; }
+    .tour-btn.next { background: var(--terracotta); border-color: var(--terracotta); }
+
+    footer {
+      text-align: center;
+      padding: 1.85rem 1.25rem 2.75rem;
+      border-top: 1px solid var(--border);
+      background: var(--bg-soft);
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    @media (min-width: 960px) {
+      .siblings-branch {
+        position: absolute;
+        left: calc(50% + 295px);
+        top: 50%;
+        transform: translateY(-50%);
+        width: 225px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .couple-pair { flex-direction: column; align-items: center; width: 100%; }
+      .person-card { width: 100%; max-width: 340px; }
+      .couple-ampersand { width: 100%; padding: 0.1rem 0; }
+      .siblings-branch { max-width: 340px; width: 100%; }
+      .connector { height: 42px; }
+      .connector.birth-moment { height: 76px; }
+      .stop-title { font-size: 0.72rem; }
+      .stop-year { font-size: 0.65rem; }
+      .connector-label.birth-pill { font-size: 0.68rem; padding: 0.28rem 0.65rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Password Gate -->
+  <div id="pw-gate">
+    <div class="pw-box">
+      <h2>The Parrillo Story</h2>
+      <p>Enter the family password to view this archive.</p>
+      <form id="pw-form">
+        <input type="password" id="pw-input" class="pw-input" placeholder="Password" autocomplete="off" required />
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Enter Archive</button>
+        <div id="pw-error" class="pw-error"></div>
+      </form>
+    </div>
+  </div>
+
+  <header>
+    <div class="eyebrow">1891 &ndash; Present</div>
+    <h1>The Parrillo Story</h1>
+    <p class="subtitle">From a hillside town in Campania, Italy across the Atlantic, landing in Philadelphia and settling in Chicago, Illinois.</p>
+    <div class="header-actions">
+      <button class="btn btn-primary" id="startTourBtn">&#9654; Play the Story</button>
+    </div>
+  </header>
+
+  <section class="journey-strip" aria-label="Family migration route">
+    <div class="journey-inner">
+      <div class="journey-label">The Journey &bull; S.S. Taormina (July 1909) to Grand Avenue</div>
+      <div class="journey-track">
+        <div class="journey-line-bg"></div>
+        <div class="journey-line-fill" id="journeyFill"></div>
+
+        <button class="journey-stop active" data-stop="0" onclick="goToChapter(0)">
+          <span class="stop-dot"></span>
+          <span class="stop-title">Ricigliano, Italy</span>
+          <span class="stop-year">1891</span>
+        </button>
+
+        <button class="journey-stop" data-stop="1" onclick="goToChapter(1)">
+          <span class="stop-dot"></span>
+          <span class="stop-title">Philadelphia</span>
+          <span class="stop-year">July 1909</span>
+        </button>
+
+        <button class="journey-stop" data-stop="2" onclick="goToChapter(2)">
+          <span class="stop-dot"></span>
+          <span class="stop-title">Chicago</span>
+          <span class="stop-year">1912 &ndash; 1957</span>
+        </button>
+
+        <button class="journey-stop" data-stop="3" onclick="goToChapter(3)">
+          <span class="stop-dot"></span>
+          <span class="stop-title">Frankfort</span>
+          <span class="stop-year">1964 &ndash; 1978</span>
+        </button>
+
+        <button class="journey-stop" data-stop="4" onclick="goToChapter(4)">
+          <span class="stop-dot"></span>
+          <span class="stop-title">Downers Grove</span>
+          <span class="stop-year">Present</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <p class="tree-hint">Click any family member to read their story and open historical records. Hover over Tommaso or Vincenzo to see how the family name evolved.</p>
+    <div id="treeRoot"></div>
+  </main>
+
+  <footer>
+    <p><strong>The Parrillo Story</strong> &bull; A family archive built from Ricigliano, Cook County, Illinois Department of Public Health, and National Archives records.</p>
+  </footer>
+
+  <!-- What is Jure Sanguinis Modal -->
+  <div class="js-modal-backdrop" id="jsModalBackdrop" aria-hidden="true">
+    <div class="js-modal" role="dialog" aria-labelledby="jsModalTitle">
+      <button class="js-modal-close" id="closeJsModalBtn" aria-label="Close">&times;</button>
+      <h3 id="jsModalTitle">What is <em>Jure Sanguinis</em>?</h3>
+      <p><em>Jure sanguinis</em> is Latin for <strong>&ldquo;right of blood.&rdquo;</strong> Unlike the United States, where citizenship is granted by being born on U.S. soil, Italian citizenship passes from parent to child at birth regardless of where the child is born.</p>
+      <ul>
+        <li><strong>The unbroken chain:</strong> Because Tommaso Parrilli never naturalized as a U.S. citizen, he remained an Italian citizen when his son Vincenzo was born in Chicago in 1915.</li>
+        <li><strong>Unrecognized (<em>non riconosciuta</em>):</strong> Even though Vincenzo and Thomas James were born U.S. citizens and never registered with Italy, that Italian citizenship passed quietly to the next generation.</li>
+        <li><strong>Grandfathered under the old rules:</strong> Because Jake booked his Chicago Consulate appointment before Italy changed its rules, he and his three children were able to apply together in September 2026 to have that citizenship officially recognized.</li>
+      </ul>
+      <p style="margin-bottom:0; font-size:0.84rem; color:#5c635f;">In short: this isn&rsquo;t applying to become Italian from scratch. It&rsquo;s documenting a citizenship that traveled with the family from Ricigliano all the way to Downers Grove.</p>
+    </div>
+  </div>
+
+  <!-- Slide-over Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <button class="drawer-close" id="drawerClose" aria-label="Close">&times;</button>
+      <div class="drawer-gen" id="drawerGen"></div>
+      <h2 id="drawerName"></h2>
+      <div class="drawer-meta" id="drawerMeta"></div>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- Guided Story Tour Bar -->
+  <div class="tour-bar" id="tourBar">
+    <div class="tour-chapter" id="tourChapter"></div>
+    <div class="tour-text" id="tourText"></div>
+    <div class="tour-controls">
+      <div>
+        <button class="tour-btn" id="tourPrev">&larr; Prev</button>
+        <button class="tour-btn next" id="tourNext">Next &rarr;</button>
+      </div>
+      <button class="tour-btn" id="tourExit">Exit Tour</button>
+    </div>
+  </div>
+
+  <script>
+    const PEOPLE = {
+      tommaso: {
+        id: 'tommaso',
+        gen: 'GGF &bull; Generation 1 &bull; The Crossing to Chicago',
+        name: 'Tommaso Parrilli',
+        altName: 'Thomas Parrillo',
+        parents: 'Father: Vincenzo Parrilli &bull; Mother: Lucia Turturiello',
+        akas: 'Also recorded as: Tomaso Parrilli, Tomasi Parrilli, Tom Parillo, Thomas Parrillo',
+        dates: 'Dec 27, 1891 &ndash; Jul 8, 1957',
+        place: 'Ricigliano, Italy &rarr; Philadelphia &rarr; Chicago',
+        citizenBadge: '🇮🇹 Italian Citizen (Never Naturalized)',
+        jsNote: 'Italian citizenship passed from here',
+        story: 'Born in Ricigliano, Italy on December 27, 1891 to Vincenzo Parrilli and Lucia Turturiello, Tommaso sailed from Naples aboard the S.S. Taormina and arrived in Philadelphia on July 31, 1909 at age 17. Settling in Chicago, he married Maria Sabia in 1912, worked as a newsboy and later a custodian at the Terminal Building, and lived at 227 W. 24th Place, 2260 S. Wentworth Avenue, and 2810 S. Wentworth Avenue. Though he filed two Declarations of Intention, he never naturalized, keeping the family Italian lineage unbroken.',
+        records: [
+          {
+            title: 'Italian Birth Certificate (Ricigliano, 1891)',
+            note: 'Official Italian multilingual birth extract (Modello A). Lists father Vincenzo Parrilli and mother Lucia Turturiello.',
+            orig: 'https://drive.google.com/file/d/1UJDslHxfe7Xn6Wix7RsmQ94B3ZQb4ppK/view?usp=drivesdk'
+          },
+          {
+            title: 'Declaration of Intention (1917)',
+            note: 'First papers filed in Chicago on August 6, 1917.',
+            orig: 'https://drive.google.com/file/d/1wGhtkD2u7c2FI9Rf91P5-7B4bdpy0BEq/view?usp=drivesdk'
+          },
+          {
+            title: 'Declarations of Intent Record (1917 & 1928)',
+            note: 'Illinois Regional Archives Depository (IRAD) certified letter confirming both declarations.',
+            orig: 'https://drive.google.com/file/d/1GuCDnxFjzk2avusPj4mYSwJnC17_510e/view?usp=drivesdk'
+          },
+          {
+            title: 'WWI Draft Registration Card (June 5, 1917)',
+            note: 'Clear scan marking Tommaso as an alien citizen of Italy, living at 227 W. 24th Pl., Chicago.',
+            orig: 'https://drive.google.com/file/d/1m6DeM3a6ilLTbEsyqu-og8fUr0BM0HYj/view?usp=drivesdk'
+          },
+          {
+            title: 'WWII Draft Registration Card (1942)',
+            note: 'Lists residence at 2810 Wentworth Ave, Chicago, and birthplace as Ricigliano, Italy.',
+            orig: 'https://drive.google.com/file/d/1RvOpPUg7uX97Vfaj6Gk58fNUqoao2bke/view?usp=drivesdk'
+          },
+          {
+            title: 'S.S. Taormina Ship Manifest (July 1909)',
+            note: 'NARA certified manifest documenting arrival in Philadelphia.',
+            orig: 'https://drive.google.com/file/d/1En_ZXk8NEU78j76qhBMvJ-NgaWUhabga/view?usp=drivesdk'
+          },
+          {
+            title: 'Marriage Certificate (Oct 3 / Nov 10, 1912)',
+            note: 'Cook County marriage to Maria Sabia.',
+            orig: 'https://drive.google.com/file/d/1Kp1nuAaqMOMpgXhfa-tNm5cDM8I6Zeod/view?usp=drivesdk',
+            it: 'https://drive.google.com/file/d/1Ip1bNIz4Zy3K1us_6PqxWZlDTDJTZaSe/view?usp=drivesdk'
+          },
+          {
+            title: 'Marriage Application (Oct 3, 1912)',
+            note: 'Signed at 277 W. 24th Pl., Chicago.',
+            orig: 'https://drive.google.com/file/d/11pKubf-idjPc6FYoTjmkvDR6qcL6c24Y/view?usp=drivesdk',
+            it: 'https://drive.google.com/file/d/1KcW7L0_RWl2v0Yn7FrPpQPXpLz6bO591/view?usp=drivesdk'
+          },
+          {
+            title: '1920 U.S. Federal Census',
+            note: 'NARA certified census record of the household in Chicago.',
+            orig: 'https://drive.google.com/file/d/1dY_1wrWaS7aFIPUbvCAp7dzXNzKKtRy2/view?usp=drivesdk'
+          },
+          {
+            title: '1940 U.S. Federal Census',
+            note: 'Living at 2260 S. Wentworth Ave., Chicago with Mary and son James (Vincenzo).',
+            orig: 'https://drive.google.com/file/d/1b4QeasyAlZ5WDohIChzTaTO30y8k-OCU/view?usp=drivesdk'
+          },
+          {
+            title: '1950 U.S. Federal Census',
+            note: 'Shows Tom and Mary in Chicago; Tom listed as office building janitor.',
+            orig: 'https://drive.google.com/file/d/1mwtl8VtAEw09FKDLlYmQd7wzABY3PyGN/view?usp=drivesdk'
+          },
+          {
+            title: 'Death Certificate (Jul 8, 1957)',
+            note: 'Amended with AKA Tommaso Parrilli. Buried at Mt. Carmel, Hillside.',
+            orig: 'https://drive.google.com/file/d/1PGGUidLesW67Z-7pmm1i9lewsFCGQamL/view?usp=drivesdk',
+            it: 'https://drive.google.com/file/d/1MbMZnYFfId7of4Qk5DGlCquMXCFbZFvW/view?usp=drivesdk'
+          },
+          {
+            title: 'Queen of Heaven Cemetery Index Card (Jul 11, 1957)',
+            note: 'Parish graveyard record listing interment date 7/11/57, age 65, Mercy Hospital.',
+            orig: 'https://drive.google.com/file/d/1KRaYsOP2txMYKNvnqL1a7rvM4c3eOMdx/view?usp=drivesdk'
+          }
+        ],
+        archive: [
+          { title: 'USCIS Certificate of Nonexistence (CONE)', orig: 'https://drive.google.com/file/d/1fr-NO0tJuZTZQ67F69TW8KOtve4SBC12/view?usp=drivesdk' },
+          { title: 'NARA Negative Search Letter', orig: 'https://drive.google.com/file/d/1DvgmhVHqXQp88Sw2cMKAJxKGV9bXfdSj/view?usp=drivesdk' },
+          { title: 'Ricigliano Positivo/Negativo Letter (2026)', orig: 'https://drive.google.com/file/d/1NVB-ob_mq2611qCryaG96NET3e96rWtG/view?usp=drivesdk' },
+          { title: 'Cook County Negative Search Letter', orig: 'https://drive.google.com/file/d/14MzUmxGRfyXspsKXGD6IMonpb68QvOd1/view?usp=drivesdk' },
+          {
+            title: 'Cook County "No Parents" Marriage Letter',
+            orig: 'https://drive.google.com/file/d/1C9y4RdddjILg0Mp9fg80_eRFtg9LKkJR/view?usp=drivesdk',
+            it: 'https://drive.google.com/file/d/1ZfKZjEBWKBIDf8EfKHwnna3AJKpVyT0R/view?usp=drivesdk'
+          }
+        ]
+      },
+      maria: {
+        id: 'maria',
+        gen: 'Generation 1 &bull; The Crossing to Chicago',
+        name: 'Maria Sabia',
+        parents: 'Father: Vincenzo Sabia &bull; Mother: Lucia Serritella',
+        dates: 'Feb 27, 1889 &ndash; Sep 7, 1968',
+        place: 'Ricigliano, Italy &rarr; Chicago &rarr; Westchester, IL',
+        spouse: true,
+        story: 'Born in Ricigliano, Italy on February 27, 1889 to Vincenzo Sabia and Lucia Serritella, Maria married Tommaso Parrilli in Chicago in 1912. Together they made a home on W. 24th Place and later on S. Wentworth Avenue in Chicago. She passed away in Westchester, Illinois on September 7, 1968.',
+        records: [
+          {
+            title: 'Italian Birth Certificate (Ricigliano, 1889)',
+            note: 'View folder containing Maria Sabia’s Italian birth certificate from Ricigliano, Italy.',
+            orig: 'https://drive.google.com/drive/folders/1IQRB5elCe_pRA8r3zV6n2lMVydPcY8c-'
+          },
+          {
+            title: 'Marriage Certificate (Oct 3 / Nov 10, 1912)',
+            note: 'Cook County marriage to Tommaso Parrilli.',
+            orig: 'https://drive.google.com/file/d/1Kp1nuAaqMOMpgXhfa-tNm5cDM8I6Zeod/view?usp=drivesdk',
+            it: 'https://drive.google.com/file/d/1Ip1bNIz4Zy3K1us_6PqxWZlDTDJTZaSe/view?usp=drivesdk'
+          },
+          {
+            title: 'Marriage Application (Oct 3, 1912)',
+            note: 'Cook County Clerk record.',
+            orig: 'https://drive.google.com/file/d/11pKubf-idjPc6FYoTjmkvDR6qcL6c24Y/view?usp=drivesdk',
+            it: 'https://drive.google.com/file/d/1KcW7L0_RWl2v0Yn7FrPpQPXpLz6bO591/view?usp=drivesdk'
+          }
+        ]
+      },
+      vincenzo_jr: {
+        id: 'vincenzo_jr',
+        gen: 'GF &bull; Generation 2 &bull; First Generation in Chicago',
+        name: 'Vincenzo Rosario Parrilli',
+        altName: 'James R. Parrillo',
+        akas: 'Also recorded as: James Parrillo, James Vincent Parrillo, James R. Parrillo',
+        dates: 'Oct 3, 1915 &ndash; Mar 9, 1971',
+        place: '227 W. 24th Pl. & 2948 S. Emerald, Chicago',
+        citizenBadge: '🇺🇸 U.S. Citizen (1915)',
+        jsNote: '🇮🇹 Unrecognized (non riconosciuta)',
+        story: 'Because Tommaso never naturalized, Vincenzo was born to an Italian citizen on October 3, 1915 and baptized October 17, 1915 at Santa Maria Incoronata. That single fact kept the Italian citizenship link unbroken under jure sanguinis, passing an unrecognized right to Italian citizenship alongside his U.S. citizenship by birth. Known as James, he married Hazel Marie Phillips in 1941 and worked for the Chicago Park District.',
+        records: [
+          {
+            title: 'Birth Certificate (Oct 3, 1915)',
+            note: 'Cook County report of birth at 227 W. 24th Place.',
+            orig: 'https://drive.google.com/file/d/1aPx9GyDvb6wQx-bFcFkekNlqSBpgBCv-/view?usp=drivesdk',
+            it: 'https://drive.google.com/file/d/17I9WP3NBHfgt9-Hjwb868CKO0CzvwhYN/view?usp=drivesdk'
+          },
+          {
+            title: 'Baptismal Record, Santa Maria Incoronata (Oct 17, 1915)',
+            note: 'Church register recording Rosarium Vincentium, son of Thomas Parrilli and Maria Sabia.',
+            orig: 'https://drive.google.com/file/d/1UfxBfOTiNdfJU73ZENGntZqJnlK6jZtN/view?usp=drivesdk'
+          },
+          {
+            title: '1940 U.S. Federal Census',
+            note: 'Shows James (Vincenzo), age 24, living with Tom and Mary at 2260 S. Wentworth Ave.',
+            orig: 'https://drive.google.com/file/d/1b4QeasyAlZ5WDohIChzTaTO30y8k-OCU/view?usp=drivesdk'
+          },
+          {
+            title: 'Marriage Certificate (May 3, 1941)',
+            note: 'Married Hazel Marie Phillips in Chicago.',
+            orig: 'https://drive.google.com/file/d/1eEeBtB7QQN92ZTdzKQEGqVIiN_y048Pl/view?usp=drivesdk',
+            it: 'https://drive.google.com/file/d/1DARSvn_B_MLXllFxTB14aJV8Gz9beoj0/view?usp=drivesdk'
+          },
+          {
+            title: 'Marriage Application (1941)',
+            note: 'Cook County affidavit for marriage license.',
+            orig: 'https://drive.google.com/file/d/1X1FpAQ8Uh6tVCuzazVxxqwfGczMPxrGh/view?usp=drivesdk',
+            it: 'https://drive.google.com/file/d/12p11b6QP_f1myxYcTPTDRCh0sUqxeol0/view?usp=drivesdk'
+          },
+          {
+            title: 'Death Certificate (Mar 9, 1971)',
+            note: 'Cook County record listing AKA Vincenzo Rosario Parrilli. Buried at Mt. Carmel.',
+            orig: 'https://drive.google.com/file/d/1j5h_USHHdB28O5c7_8CMWkMLUXfRFUVC/view?usp=drivesdk',
+            it: 'https://drive.google.com/file/d/1gJeJTL6VUwqmIYf8OY1II4Fr2fDnF4XM/view?usp=drivesdk'
+          }
+        ],
+        archive: [
+          {
+            title: 'Cook County "No Parents" Marriage Letter',
+            orig: 'https://drive.google.com/file/d/1gDfH6fIsc9TEVjK9quqgF_uIxcpVq1OE/view?usp=drivesdk',
+            it: 'https://drive.google.com/file/d/1rnXInsDR2FoyytTR26f0InuoYt91Uvwu/view?usp=drivesdk'
+          }
+        ]
+      },
+      hazel: {
+        id: 'hazel',
+        gen: 'Generation 2 &bull; First Generation in Chicago',
+        name: 'Hazel Marie Phillips',
+        dates: 'Sep 28, 1921 &ndash; May 27, 2009',
+        place: 'Chicago, Illinois',
+        spouse: true,
+        citizenBadge: '🇺🇸 U.S. Citizen (1921)',
+        story: 'Born and raised in Chicago, Hazel Marie Phillips married Vincenzo Rosario (James) Parrilli on May 3, 1941. They welcomed their son Thomas James Parrillo the following spring at St. Luke’s Hospital. She passed away in Chicago on May 27, 2009.',
+        records: [
+          {
+            title: '1930 U.S. Federal Census',
+            note: 'Shows Hazel Phillips in the Louis Phillips household in Chicago.',
+            orig: 'https://drive.google.com/file/d/1cP-OdK2gEHrSrkg10oXnhm-ZMWqXC0BY/view?usp=drivesdk'
+          },
+          {
+            title: 'Marriage Certificate (May 3, 1941)',
+            note: 'Cook County record.',
+            orig: 'https://drive.google.com/file/d/1eEeBtB7QQN92ZTdzKQEGqVIiN_y048Pl/view?usp=drivesdk',
+            it: 'https://drive.google.com/file/d/1DARSvn_B_MLXllFxTB14aJV8Gz9beoj0/view?usp=drivesdk'
+          }
+        ]
+      },
+      tjp42: {
+        id: 'tjp42',
+        gen: 'F &bull; Generation 3 &bull; Chicago to Frankfort',
+        name: 'Thomas James Parrillo',
+        dates: 'Mar 12, 1942',
+        place: 'Chicago &rarr; Hickory Hills (Palos Twp) &rarr; Frankfort &rarr; Oakbrook Terrace',
+        citizenBadge: '🇺🇸 U.S. Citizen (1942)',
+        jsNote: '🇮🇹 Unrecognized (non riconosciuta)',
+        story: 'Born at St. Luke’s Hospital in Chicago on March 12, 1942, Thomas James Parrillo carried the unbroken jure sanguinis line forward from his father Vincenzo. He married Dorothy Eugenia Siwinski in Chicago on May 10, 1964, and they raised Linda, Sharon, Victoria, and Jake in Chicago, Hickory Hills (Palos Township), and Frankfort before later moving to Oakbrook Terrace.',
+        records: [
+          {
+            title: 'Birth Certificate (Mar 12, 1942)',
+            note: 'St. Luke’s Hospital, Chicago.',
+            orig: 'https://drive.google.com/file/d/1MNEZ6qdO7Bplxwu5tMRXFgxvQdOsJktg/view?usp=drivesdk',
+            it: 'https://drive.google.com/file/d/112M6DcdJC7miQmtF5yHspcwQivMxiwCw/view?usp=drivesdk'
+          },
+          {
+            title: 'Marriage Certificate (May 10, 1964)',
+            note: 'Married Dorothy Eugenia Siwinski in Chicago.',
+            orig: 'https://drive.google.com/file/d/1S0RGU8H6DzAzFzd6qoV3FyX_DMkcxYol/view?usp=drivesdk',
+            it: 'https://drive.google.com/file/d/1fsGm2OEkIeEzMRSqBssCx4B11z4IzmC-/view?usp=drivesdk'
+          },
+          {
+            title: 'Marriage Application (May 6, 1964)',
+            note: 'Cook County Clerk record.',
+            orig: 'https://drive.google.com/file/d/1wo_oBZXo6OxAZZJal1wlTokcuPnRwYsT/view?usp=drivesdk',
+            it: 'https://drive.google.com/file/d/1UIJXywtDPi6Gkd4KQVJL_e9YX-4EJ3Q5/view?usp=drivesdk'
+          }
+        ],
+        archive: [
+          {
+            title: 'Cook County "No Parents" Marriage Letter',
+            orig: 'https://drive.google.com/file/d/1Y3Z9Ju1FUWSpSSttwA2BF5y1oigexo7o/view?usp=drivesdk',
+            it: 'https://drive.google.com/file/d/1sBqwhvNjI8IWRujC3FHQSidv64itc-bd/view?usp=drivesdk'
+          }
+        ]
+      },
+      dorothy: {
+        id: 'dorothy',
+        gen: 'Generation 3 &bull; Chicago to Frankfort',
+        name: 'Dorothy Eugenia Siwinski',
+        dates: 'Jul 12, 1943',
+        place: 'Chicago &rarr; Hickory Hills (Palos Twp) &rarr; Frankfort &rarr; Oakbrook Terrace',
+        spouse: true,
+        citizenBadge: '🇺🇸 U.S. Citizen (1943)',
+        story: 'Born in Chicago on July 12, 1943, Dorothy Eugenia Siwinski married Thomas James Parrillo in May 1964 and raised Linda, Sharon, Victoria, and Jake in Chicago, Hickory Hills (Palos Township), and Frankfort before later moving to Oakbrook Terrace.',
+        records: [
+          {
+            title: 'Birth Certificate (Jul 12, 1943)',
+            note: 'Cook County / Illinois vital record.',
+            orig: 'https://drive.google.com/file/d/1zMI9fDgYcjhct9qrFV5WiYSKnZhc0S24/view?usp=sharing'
+          },
+          {
+            title: 'Marriage Certificate (May 10, 1964)',
+            note: 'Cook County record.',
+            orig: 'https://drive.google.com/file/d/1S0RGU8H6DzAzFzd6qoV3FyX_DMkcxYol/view?usp=drivesdk',
+            it: 'https://drive.google.com/file/d/1fsGm2OEkIeEzMRSqBssCx4B11z4IzmC-/view?usp=drivesdk'
+          }
+        ]
+      },
+      linda: {
+        id: 'linda',
+        gen: 'Generation 4 &bull; Sibling',
+        name: 'Linda Jeanne Parrillo',
+        dates: 'Feb 15, 1965',
+        place: 'Chicago, Illinois',
+        story: 'Born on February 15, 1965 at Holy Cross Hospital in Chicago, Illinois, Linda Jeanne Parrillo is the eldest child of Thomas James Parrillo and Dorothy Jean Siwinski.',
+        records: [
+          {
+            title: 'Birth Certificate (Feb 15, 1965)',
+            note: 'Holy Cross Hospital, Chicago. Residence: 1114 West 51st Street.',
+            orig: 'https://drive.google.com/file/d/17D47qw86FTcknER11InbP0O84wW6xIdY/view?usp=drivesdk'
+          }
+        ]
+      },
+      sharon: {
+        id: 'sharon',
+        gen: 'Generation 4 &bull; Sibling',
+        name: 'Sharon Jennifer Parrillo',
+        dates: 'Jan 10, 1969',
+        place: 'Chicago / Hickory Hills (Palos Twp), Illinois',
+        story: 'Born on January 10, 1969 at Holy Cross Hospital in Chicago, Illinois, Sharon Jennifer Parrillo grew up with the family in Hickory Hills (Palos Township) and Frankfort.',
+        records: [
+          {
+            title: 'Birth Certificate (Jan 10, 1969)',
+            note: 'Holy Cross Hospital, Chicago. Residence: 8842 West 89th Street, Hickory Hills (Palos Twp).',
+            orig: 'https://drive.google.com/file/d/1C0U2PxHzGXBarDPbx_ujZzW8e2_4KdI2/view?usp=drivesdk'
+          }
+        ]
+      },
+      victoria: {
+        id: 'victoria',
+        gen: 'Generation 4 &bull; Sibling',
+        name: 'Victoria Joy Parrillo',
+        dates: 'Sep 19, 1976',
+        place: 'Evergreen Park / Frankfort, Illinois',
+        story: 'Born on September 19, 1976 at Little Company of Mary Hospital in Evergreen Park, Illinois, Victoria Joy Parrillo grew up on Lincoln Lane in Frankfort.',
+        records: [
+          {
+            title: 'Birth Certificate (Sep 19, 1976)',
+            note: 'Little Company of Mary Hospital, Evergreen Park. Residence: 510 Lincoln Lane, Frankfort.',
+            orig: 'https://drive.google.com/file/d/1Yb1tIvlREtVxaNgSrtGojjG1Qiy-YrTq/view?usp=drivesdk'
+          }
+        ]
+      },
+      jake: {
+        id: 'jake',
+        gen: 'Me &bull; Generation 4 &bull; Frankfort to Downers Grove',
+        name: 'Thomas Jacobe Parrillo',
+        altName: 'Jake Parrillo',
+        dates: 'Apr 6, 1978',
+        place: 'Evergreen Park &rarr; Frankfort &rarr; Elmhurst &rarr; Downers Grove',
+        citizenBadge: '🇺🇸 U.S. Citizen (1978)',
+        jsNote: '🇮🇹 Applied Sept 2026 (Old Rules)',
+        story: 'Raised in Frankfort, Illinois, Thomas Jacobe ("Jake") Parrillo married Natalie Kristen Moran in Chicago on September 6, 2008. They lived in Elmhurst for almost 10 years before moving to Downers Grove. In September 2026, Jake submitted the family’s jure sanguinis application at the Italian Consulate in Chicago along with his three children, grandfathered under the old rules.',
+        records: [
+          {
+            title: 'Birth Certificate (Apr 6, 1978)',
+            note: 'Little Company of Mary Hospital, Evergreen Park (amended Jun 2026).',
+            orig: 'https://drive.google.com/file/d/1cvuqv5y42Y55wkIA8GV99iHvfMKtGT2h/view?usp=drivesdk',
+            it: 'https://drive.google.com/file/d/1Te2YOJLGlEP8fcaHpYLCbcgaYwDbfoOD/view?usp=drivesdk'
+          },
+          {
+            title: 'Marriage Certificate (Sep 6, 2008)',
+            note: 'Married Natalie Kristen Moran in Chicago.',
+            orig: 'https://drive.google.com/file/d/1eUEMPJsAwZ7DRPyyXEWgj2C7MaLSA0Bz/view?usp=drivesdk',
+            it: 'https://drive.google.com/file/d/1vN70ljLWkHOU-OCjxbxZtj8BiVVy9njH/view?usp=drivesdk'
+          },
+          {
+            title: 'Marriage Application (Aug 20, 2008)',
+            note: 'Cook County Clerk record.',
+            orig: 'https://drive.google.com/file/d/1a9AvZihAFjOy6bjHoNeo7syH8W8MiK6H/view?usp=drivesdk',
+            it: 'https://drive.google.com/file/d/1sHeJilZlogo-jaim7aUKVX0ScR-1GTU6/view?usp=drivesdk'
+          }
+        ]
+      },
+      natalie: {
+        id: 'natalie',
+        gen: 'Generation 4 &bull; Frankfort to Downers Grove',
+        name: 'Natalie Kristen Moran',
+        dates: 'Jul 12, 1981',
+        place: 'St. Joseph, Indiana &rarr; Naperville &rarr; Elmhurst &rarr; Downers Grove',
+        spouse: true,
+        citizenBadge: '🇺🇸 U.S. Citizen (1981)',
+        story: 'Born in St. Joseph, Indiana and raised in Naperville, Natalie Kristen Moran married Jake Parrillo in Chicago on September 6, 2008. After nearly 10 years in Elmhurst, they moved to Downers Grove, Illinois, where they raise their three children.',
+        records: [
+          {
+            title: 'Marriage Certificate (Sep 6, 2008)',
+            note: 'Cook County record.',
+            orig: 'https://drive.google.com/file/d/1eUEMPJsAwZ7DRPyyXEWgj2C7MaLSA0Bz/view?usp=drivesdk',
+            it: 'https://drive.google.com/file/d/1vN70ljLWkHOU-OCjxbxZtj8BiVVy9njH/view?usp=drivesdk'
+          }
+        ]
+      },
+      child1: {
+        id: 'child1',
+        gen: 'Generation 5 &bull; The Next Chapter',
+        name: 'E.N. Parrillo',
+        dates: '<span class="blurred-text">May 14, 2009</span>',
+        place: 'Illinois',
+        citizenBadge: '🇺🇸 U.S. Citizen',
+        jsNote: '🇮🇹 Applied Sept 2026',
+        story: '<span class="blurred-text">This entry contains private family details and personal notes reserved for family members only.</span>',
+        records: [
+          {
+            title: 'Birth Certificate (Restricted)',
+            note: 'Record restricted for privacy.'
+          }
+        ]
+      },
+      child2: {
+        id: 'child2',
+        gen: 'Generation 5 &bull; The Next Chapter',
+        name: 'S.D. Parrillo',
+        dates: '<span class="blurred-text">Aug 22, 2012</span>',
+        place: 'Illinois',
+        citizenBadge: '🇺🇸 U.S. Citizen',
+        jsNote: '🇮🇹 Applied Sept 2026',
+        story: '<span class="blurred-text">This entry contains private family details and personal notes reserved for family members only.</span>',
+        records: [
+          {
+            title: 'Birth Certificate (Restricted)',
+            note: 'Record restricted for privacy.'
+          }
+        ]
+      },
+      child3: {
+        id: 'child3',
+        gen: 'Generation 5 &bull; The Next Chapter',
+        name: 'T.F. Parrillo',
+        dates: '<span class="blurred-text">Nov 03, 2014</span>',
+        place: 'Illinois',
+        citizenBadge: '🇺🇸 U.S. Citizen',
+        jsNote: '🇮🇹 Applied Sept 2026',
+        story: '<span class="blurred-text">This entry contains private family details and personal notes reserved for family members only.</span>',
+        records: [
+          {
+            title: 'Birth Certificate (Restricted)',
+            note: 'Record restricted for privacy.'
+          }
+        ]
+      }
+    };
+
+    const GENERATIONS = [
+      { tag: 'GGF &bull; 1889&ndash;1968 &bull; The Crossing from Ricigliano', ids: ['tommaso', 'maria'], couple: true, isVincenzoBirth: true },
+      { tag: 'GF &bull; 1915&ndash;1971 &bull; First Generation in Chicago', ids: ['vincenzo_jr', 'hazel'], couple: true, linkLabel: 'Unrecognized Italian citizenship passed' },
+      { tag: 'F &bull; 1942&ndash;Present &bull; Chicago to Frankfort', ids: ['tjp42', 'dorothy'], couple: true, linkLabel: 'Unrecognized Italian citizenship passed' },
+      { tag: 'Me &bull; 1965&ndash;Present &bull; Frankfort to Downers Grove', ids: ['jake', 'natalie'], couple: true, siblings: ['linda', 'sharon', 'victoria'], linkLabel: 'Applied Sept 2026 (Old Rules)' },
+      { tag: 'Next Generation &bull; Restricted Records', ids: ['child1', 'child2', 'child3'], couple: false }
+    ];
+
+    const CHAPTERS = [
+      {
+        label: 'Chapter 1 of 5 &bull; What is Jure Sanguinis?',
+        text: 'Jure sanguinis means "right of blood." Under Italian law, citizenship passes from parent to child at birth regardless of where the child is born. As long as the chain is never broken by naturalization, that right travels down each generation.',
+        highlight: ['tommaso', 'vincenzo_jr', 'tjp42', 'jake', 'child1', 'child2', 'child3'],
+        stop: 0,
+        fillWidth: '0%'
+      },
+      {
+        label: 'Chapter 2 of 5 &bull; Ricigliano to Philadelphia',
+        text: 'Born in Ricigliano, Italy in 1891, Tommaso Parrilli sailed from Naples aboard the S.S. Taormina in July 1909, landed in Philadelphia, and married Maria Sabia in Chicago in 1912. He never naturalized as a U.S. citizen.',
+        highlight: ['tommaso', 'maria'],
+        stop: 1,
+        fillWidth: '20%'
+      },
+      {
+        label: 'Chapter 3 of 5 &bull; Vincenzo’s Birth (The Crucial Link)',
+        text: 'When Vincenzo Rosario Parrilli was born on W. 24th Place on Oct 3, 1915, Tommaso was still an Italian citizen. That kept the jure sanguinis chain unbroken, passing Italian citizenship right at birth.',
+        highlight: ['vincenzo_jr', 'hazel'],
+        stop: 2,
+        fillWidth: '40%'
+      },
+      {
+        label: 'Chapter 4 of 5 &bull; Chicago to Frankfort',
+        text: 'Thomas James Parrillo was born in 1942 with unrecognized Italian citizenship passed from his father, and married Dorothy Eugenia Siwinski in 1964.',
+        highlight: ['tjp42', 'dorothy'],
+        stop: 3,
+        fillWidth: '60%'
+      },
+      {
+        label: 'Chapter 5 of 5 &bull; Grand Avenue, Downers Grove',
+        text: 'After nearly 10 years in Elmhurst, Jake and Natalie moved to Downers Grove. In September 2026, Jake and their three children applied for recognition of Italian citizenship at the Chicago Consulate, grandfathered under the old rules.',
+        highlight: ['jake', 'natalie', 'child1', 'child2', 'child3'],
+        stop: 4,
+        fillWidth: '80%'
+      }
+    ];
+
+    function buildCard(id, delay) {
+      const p = PEOPLE[id];
+      const altMarkup = p.altName
+        ? `<div class="name-swap has-alt"><span class="name-primary">${p.name}</span><span class="name-alt">${p.altName}</span></div>`
+        : `<div class="name-swap"><span class="name-primary">${p.name}</span></div>`;
+
+      return `
+        <article class="person-card ${p.spouse ? 'spouse' : ''}" data-id="${p.id}" style="animation-delay:${delay}s" onclick="openDrawer('${p.id}')">
+          ${altMarkup}
+          <div class="card-dates">${p.dates}</div>
+          <div class="card-place">${p.place}</div>
+          ${(p.citizenBadge || p.jsNote) ? `
+            <div class="badge-group">
+              ${p.citizenBadge ? `<div class="citizen-badge">${p.citizenBadge}</div>` : ''}
+              ${p.jsNote ? `<div class="js-note">${p.jsNote}</div>` : ''}
+            </div>
+          ` : ''}
+          <div class="card-footer">
+            <span>${p.records.length} record${p.records.length > 1 ? 's' : ''} &rarr;</span>
+            ${p.altName ? `<span class="alt-hint">hover for name</span>` : ''}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderTree() {
+      const root = document.getElementById('treeRoot');
+      let html = '';
+
+      GENERATIONS.forEach((gen, gIdx) => {
+        const delayBase = gIdx * 0.2;
+        html += `<section class="generation">`;
+        html += `<div class="gen-tag">${gen.tag}</div>`;
+
+        if (gen.siblings) {
+          html += `<div class="gen-with-siblings">`;
+          html += `<div class="couple-pair">`;
+          html += buildCard(gen.ids[0], (delayBase).toFixed(2));
+          html += `<div class="couple-ampersand">&amp;</div>`;
+          html += buildCard(gen.ids[1], (delayBase + 0.06).toFixed(2));
+          html += `</div>`;
+
+          html += `<aside class="siblings-branch" aria-label="Siblings">`;
+          html += `<div class="siblings-label">Siblings (not in citizenship line)</div>`;
+          gen.siblings.forEach(sid => {
+            const sp = PEOPLE[sid];
+            html += `
+              <div class="sibling-mini" data-id="${sp.id}" onclick="openDrawer('${sp.id}')">
+                <div class="sib-name">${sp.name}</div>
+                <div class="sib-meta">b. ${sp.dates}</div>
+              </div>
+            `;
+          });
+          html += `</aside>`;
+          html += `</div>`;
+        } else {
+          html += `<div class="gen-row">`;
+          gen.ids.forEach((id, idx) => {
+            const delay = (delayBase + idx * 0.06).toFixed(2);
+            html += buildCard(id, delay);
+            if (gen.couple && idx === 0) {
+              html += `<div class="couple-ampersand">&amp;</div>`;
+            }
+          });
+          html += `</div>`;
+        }
+
+        html += `</section>`;
+
+        if (gIdx < GENERATIONS.length - 1) {
+          const lineDelay = (delayBase + 0.14).toFixed(2);
+          if (gen.isVincenzoBirth) {
+            html += `
+              <div class="connector birth-moment">
+                <svg viewBox="0 0 120 86" preserveAspectRatio="none">
+                  <path class="draw-line" style="animation-delay:${lineDelay}s" d="M 60 0 L 60 86" />
+                </svg>
+                <span class="birth-spark" aria-hidden="true"></span>
+                <button class="connector-label birth-pill" onclick="openJsModal()">
+                  🇮🇹 Italian citizenship passed at birth (1915)
+                  <span class="pill-sub">What is jure sanguinis?</span>
+                </button>
+              </div>
+            `;
+          } else if (gIdx === 3) {
+            html += `
+              <div class="connector">
+                <svg viewBox="0 0 560 58" preserveAspectRatio="none">
+                  <path class="draw-line" style="animation-delay:${lineDelay}s" d="M 280 0 L 280 28 M 90 28 L 470 28 M 90 28 L 90 58 M 280 28 L 280 58 M 470 28 L 470 58" />
+                </svg>
+                ${gen.linkLabel ? `<button class="connector-label" onclick="openJsModal()">${gen.linkLabel}</button>` : ''}
+              </div>
+            `;
+          } else {
+            html += `
+              <div class="connector">
+                <svg viewBox="0 0 120 58" preserveAspectRatio="none">
+                  <path class="draw-line" style="animation-delay:${lineDelay}s" d="M 60 0 L 60 58" />
+                </svg>
+                ${gen.linkLabel ? `<button class="connector-label" onclick="openJsModal()">${gen.linkLabel}</button>` : ''}
+              </div>
+            `;
+          }
+        }
+      });
+
+      root.innerHTML = html;
+    }
+
+    function openDrawer(id) {
+      const p = PEOPLE[id];
+      if (!p) return;
+
+      document.getElementById('drawerGen').innerHTML = p.gen;
+      document.getElementById('drawerName').textContent = p.name;
+      document.getElementById('drawerMeta').innerHTML = `${p.dates} &bull; ${p.place}`;
+
+      let body = '';
+      if (p.parents) {
+        body += `<div class="drawer-parents"><strong>Parents:</strong> ${p.parents}</div>`;
+      }
+      if (p.akas) {
+        body += `<div class="drawer-akas">${p.akas}</div>`;
+      }
+      body += `<p class="drawer-story">${p.story}</p>`;
+
+      body += `<div class="drawer-section-title">Historical Documents</div>`;
+      body += `<div class="record-list">`;
+      p.records.forEach(r => {
+        body += `
+          <div class="record-card">
+            <div class="record-title">${r.title}</div>
+            ${r.note ? `<div class="record-note">${r.note}</div>` : ''}
+            <div class="record-links">
+              ${r.orig ? `<a class="doc-btn orig" href="${r.orig}" target="_blank" rel="noopener">Original PDF / View</a>` : ''}
+              ${r.it ? `<a class="doc-btn it" href="${r.it}" target="_blank" rel="noopener">${r.itLabel || 'Italian Translation'}</a>` : ''}
+            </div>
+          </div>
+        `;
+      });
+      body += `</div>`;
+
+      if (p.archive && p.archive.length) {
+        body += `<div class="drawer-section-title">Research &amp; Citizenship Archive</div>`;
+        body += `<div class="record-list">`;
+        p.archive.forEach(a => {
+          body += `
+            <div class="record-card">
+              <div class="record-title">${a.title}</div>
+              <div class="record-links" style="margin-top:0.45rem;">
+                <a class="doc-btn orig" href="${a.orig}" target="_blank" rel="noopener">View PDF</a>
+                ${a.it ? `<a class="doc-btn it" href="${a.it}" target="_blank" rel="noopener">Italian Translation</a>` : ''}
+              </div>
+            </div>
+          `;
+        });
+        body += `</div>`;
+      }
+
+      document.getElementById('drawerBody').innerHTML = body;
+      document.getElementById('drawer').classList.add('open');
+      document.getElementById('drawerBackdrop').classList.add('open');
+      document.getElementById('drawer').setAttribute('aria-hidden', 'false');
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawer').classList.remove('open');
+      document.getElementById('drawerBackdrop').classList.remove('open');
+      document.getElementById('drawer').setAttribute('aria-hidden', 'true');
+    }
+
+    // Jure Sanguinis Modal Logic
+    function openJsModal() {
+      document.getElementById('jsModalBackdrop').classList.add('open');
+      document.getElementById('jsModalBackdrop').setAttribute('aria-hidden', 'false');
+    }
+
+    function closeJsModal() {
+      document.getElementById('jsModalBackdrop').classList.remove('open');
+      document.getElementById('jsModalBackdrop').setAttribute('aria-hidden', 'true');
+    }
+
+    // Story Tour Logic
+    let currentChapter = -1;
+
+    function goToChapter(idx) {
+      currentChapter = idx;
+      const ch = CHAPTERS[idx];
+      if (!ch) return;
+
+      document.getElementById('tourBar').classList.add('active');
+      document.getElementById('tourChapter').innerHTML = ch.label;
+      document.getElementById('tourText').textContent = ch.text;
+      document.getElementById('tourPrev').disabled = idx === 0;
+      document.getElementById('tourNext').textContent = idx === CHAPTERS.length - 1 ? 'Finish' : 'Next →';
+
+      document.getElementById('journeyFill').style.width = ch.fillWidth;
+      document.querySelectorAll('.journey-stop').forEach(stop => {
+        stop.classList.toggle('active', Number(stop.dataset.stop) === ch.stop);
+      });
+
+      document.querySelectorAll('.person-card, .sibling-mini').forEach(card => {
+        const isHit = ch.highlight.includes(card.dataset.id);
+        card.classList.toggle('highlighted', isHit);
+        card.classList.toggle('dimmed', !isHit);
+        if (isHit && card.dataset.id === ch.highlight[0]) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+    }
+
+    function exitTour() {
+      currentChapter = -1;
+      document.getElementById('tourBar').classList.remove('active');
+      document.querySelectorAll('.person-card, .sibling-mini').forEach(card => {
+        card.classList.remove('highlighted', 'dimmed');
+      });
+    }
+
+    // Password Gate Logic
+    const SITE_PASSWORD = 'coloma';
+    const pwGate = document.getElementById('pw-gate');
+    const pwForm = document.getElementById('pw-form');
+    const pwInput = document.getElementById('pw-input');
+    const pwError = document.getElementById('pw-error');
+
+    if (sessionStorage.getItem('parrillo_unlocked') === 'true') {
+      pwGate.classList.add('hidden');
+    } else {
+      document.body.classList.add('locked');
+    }
+
+    pwForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (pwInput.value.trim().toLowerCase() === SITE_PASSWORD) {
+        sessionStorage.setItem('parrillo_unlocked', 'true');
+        pwGate.classList.add('hidden');
+        document.body.classList.remove('locked');
+      } else {
+        pwError.textContent = 'Incorrect password. Please try again.';
+        pwInput.value = '';
+        pwInput.focus();
+      }
+    });
+
+    document.getElementById('startTourBtn').addEventListener('click', () => goToChapter(0));
+    document.getElementById('tourPrev').addEventListener('click', () => {
+      if (currentChapter > 0) goToChapter(currentChapter - 1);
+    });
+    document.getElementById('tourNext').addEventListener('click', () => {
+      if (currentChapter < CHAPTERS.length - 1) goToChapter(currentChapter + 1);
+      else exitTour();
+    });
+    document.getElementById('tourExit').addEventListener('click', exitTour);
+    document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+    document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+    document.getElementById('closeJsModalBtn').addEventListener('click', closeJsModal);
+    document.getElementById('jsModalBackdrop').addEventListener('click', e => {
+      if (e.target.id === 'jsModalBackdrop') closeJsModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeDrawer();
+        closeJsModal();
+        exitTour();
+      }
+    });
+
+    renderTree();
+  </script>
+</body>
+</html>
